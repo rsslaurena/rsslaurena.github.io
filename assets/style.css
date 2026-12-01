@@ -3172,3 +3172,18 @@ html.js:not(.from-nav) .about-hero .statement-sub .hl-draw::before { animation-d
 @media (prefers-reduced-motion: reduce) { .about-hero .statement-sub { animation: none; } }
 /* le salut tient sur une seule ligne, y compris sur mobile */
 .about-hero .hello { white-space: nowrap; font-size: clamp(2rem, 6.6vw, 4.8rem); }
+
+/* Flou du bas : il descend jusqu'au vrai bord de l'écran, y compris sous la barre d'outils des navigateurs mobiles
+   et la zone du geste d'accueil. Le calque se prolonge sous l'écran ; le fondu est réglé en pixels depuis le haut. */
+.edge-blur { --eb: 100px; height: calc(var(--eb) + 120px + env(safe-area-inset-bottom, 0px)); bottom: -120px; }
+.edge-blur i:nth-child(1) { -webkit-mask: linear-gradient(to bottom, transparent 0, #000 calc(var(--eb) * 0.4)); mask: linear-gradient(to bottom, transparent 0, #000 calc(var(--eb) * 0.4)); }
+.edge-blur i:nth-child(2) { -webkit-mask: linear-gradient(to bottom, transparent calc(var(--eb) * 0.3), #000 calc(var(--eb) * 0.75)); mask: linear-gradient(to bottom, transparent calc(var(--eb) * 0.3), #000 calc(var(--eb) * 0.75)); }
+.edge-blur i:nth-child(3) { -webkit-mask: linear-gradient(to bottom, transparent calc(var(--eb) * 0.6), #000 var(--eb)); mask: linear-gradient(to bottom, transparent calc(var(--eb) * 0.6), #000 var(--eb)); }
+@media (max-width: 760px) { .edge-blur { --eb: 64px; height: calc(var(--eb) + 120px + env(safe-area-inset-bottom, 0px)); } }
+/* la barre des préférences reste au-dessus de la zone du geste d'accueil */
+.prefs-bar { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 760px) { .prefs-bar { bottom: calc(10px + env(safe-area-inset-bottom, 0px)); } }
+/* zones protégées (encoche, coins arrondis) : l’en-tête fixe reste dans la partie visible */
+.nav { top: calc(14px + env(safe-area-inset-top, 0px)); }
+.me { top: calc(16px + env(safe-area-inset-top, 0px)); left: calc(var(--edge) + env(safe-area-inset-left, 0px)); }
+@media (max-width: 760px) { .me { top: calc(14px + env(safe-area-inset-top, 0px)); left: calc(12px + env(safe-area-inset-left, 0px)); } }
