@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concevoir tout le parcours d’achat d’une borne de recharge — Laurena Rousseau</title>
+  <meta name="description" content="Étude de cas Charge-In : comparateur d’offres, site, espace client et design system, conçus seule pendant deux ans d’alternance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <script>try{var p=new URLSearchParams(location.search).get("palette");if(p===null)p=localStorage.getItem("palette");if(p===null)p="pierre";if(p)document.documentElement.dataset.theme=p;var m=new URLSearchParams(location.search).get("mode");if(m===null)m=localStorage.getItem("mode");if(m==="dark")document.documentElement.dataset.mode="dark";var g=new URLSearchParams(location.search).get("bg");if(g===null)g=localStorage.getItem("bg");if(g===null)g="g";if(g)document.documentElement.dataset.bg=g;if(localStorage.getItem("motion")==="off")document.documentElement.classList.add("no-motion");addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("from-nav")});}catch(e){}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=3">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=20261202f">
+  <script src="assets/app.js?v=20261202f" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></g></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g></symbol>
+</svg>
+
+<a class="skip" href="#etapes">Aller au processus</a>
+
+<a class="me" href="index.html" aria-label="Laurena Rousseau, accueil"><img src="assets/photo/avatar.webp" alt="" width="160" height="160"></a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="index.html">Laurena Rousseau</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="index.html#projets" aria-current="page">Projets</a>
+  <a href="a-propos.html">À propos</a>
+  <a class="cta" href="#contact">Contact <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+</nav>
+<div class="prefs-bar" role="group" aria-label="Préférences d’affichage">
+<button type="button" class="motion-toggle" aria-pressed="false" aria-label="Couper les animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button type="button" class="mode-toggle" aria-label="Passer en mode sombre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+</div>
+
+<main>
+  <header class="case-head wrap">
+    <a class="back" href="index.html#projets"><svg aria-hidden="true"><use href="#i-left"/></svg>Tous les projets</a>
+    <h1>Concevoir tout le parcours d’achat d’une borne de recharge, du site à l’espace client</h1>
+    <p class="lede">Charge-In aidait les particuliers et les entreprises à choisir une borne de recharge et un installateur certifié. Pendant deux ans d’alternance, j’ai été la seule designer de l’entreprise : j’ai conçu le comparateur, le site, l’espace client, le design system qui les relie et la nouvelle identité de la marque, avec deux développeurs.</p>
+
+    <dl class="facts">
+      <div><dt>Mon rôle</dt><dd>Product designer, seule designer</dd></div>
+      <div><dt>Durée</dt><dd>2023 – 2025, en alternance</dd></div>
+      <div><dt>Équipe</dt><dd>Un développeur full-stack, un développeur front-end</dd></div>
+      <div><dt>Client</dt><dd>Charge-In, start-up de la recharge</dd></div>
+      <div><dt>Statut</dt><dd>En ligne jusqu’à la fermeture de l’entreprise</dd></div>
+    </dl>
+
+    <div class="case-visual">
+      <div class="art art-img">
+        <img src="assets/charge-in/cover.jpg" alt="La page de résultats du comparateur Charge-In : les bornes conseillées et les installateurs, dans une fenêtre de navigateur.">
+      </div>
+    </div>
+
+    <section class="brief" aria-label="En bref">
+      <div>
+        <h2>Le problème</h2>
+        <p>Choisir une borne, c’est mêler un produit, un installateur, des aides financières et des contraintes électriques que la plupart des gens ne connaissent pas.</p>
+      </div>
+      <div>
+        <h2>Ce que j’ai fait</h2>
+        <p>J’ai conçu le comparateur, le site, l’espace client et le design system, puis suivi leur intégration avec les développeurs.</p>
+      </div>
+      <div>
+        <h2>Le résultat</h2>
+        <div class="delta">
+          <div><span>Produits conçus</span><span class="mono">4</span></div>
+          <div><span>Pages du site</span><span class="mono">16</span></div>
+          <div><span>Designer</span><span class="mono">1, moi</span></div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <div class="case-body wrap" id="etapes">
+    <nav class="toc" aria-label="Étapes du projet" data-toc>
+      <div class="list">
+      <span class="indicator" aria-hidden="true"></span>
+      <ol>
+        <li><a href="#comprendre"><span class="n">1</span>Comprendre</a></li>
+        <li><a href="#comparateur"><span class="n">2</span>Le comparateur</a></li>
+        <li><a href="#site"><span class="n">3</span>Le site et l’espace client</a></li>
+        <li><a href="#systeme"><span class="n">4</span>Un système commun</a></li>
+        <li><a href="#resultat"><span class="n">5</span>Résultat</a></li>
+      </ol>
+      </div>
+    </nav>
+
+    <div class="steps">
+      <section class="step" id="comprendre">
+        <h2><span class="n">1</span>Comprendre</h2>
+        <p>Charge-In mettait en relation les personnes qui veulent installer une borne de recharge et des installateurs certifiés IRVE. L’entreprise s’adressait à deux publics très différents : les particuliers, pour une borne à la maison, et les professionnels (entreprises, copropriétés, hôtels) pour des installations plus lourdes.</p>
+        <p>Pour proposer une offre juste, il faut connaître l’installation électrique du client : le type de courant, la distance jusqu’au tableau électrique, la place disponible. Des questions que la plupart des gens ne savent pas trouver seuls.</p>
+        <p>J’étais la seule designer. Je travaillais au quotidien avec un développeur full-stack, mon responsable d’alternance, et un développeur front-end. J’ai moi-même participé à l’intégration du site sous WordPress.</p>
+        <p>Au-delà du produit, je gérais aussi les réseaux sociaux, les affiches pour les événements et une partie des contenus du site : une start-up demande d’être sur tous les fronts.</p>
+        <div class="retenu">
+          <h3><span class="hl">L’enjeu</span></h3>
+          <p>Rendre lisible un achat technique, du premier clic sur le site jusqu’au rendez-vous avec l’installateur, sans perdre ceux qui ne connaissent rien à l’électricité.</p>
+        </div>
+      </section>
+
+      <section class="step" id="comparateur">
+        <h2><span class="n">2</span>Le comparateur</h2>
+        <p>Le comparateur est le cœur du produit : il recueille les besoins, propose des bornes et des installateurs, puis crée le dossier du client et son espace personnel. Le parcours se fait en quatre temps.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/charge-in/mockup-parcours.jpg" alt="Les quatre étapes du comparateur : l’accueil où l’on choisit particulier ou professionnel, le questionnaire sur l’installation, les résultats, puis le récapitulatif." loading="lazy">
+          <figcaption>L’accueil, les questions, les résultats et le récapitulatif.</figcaption>
+        </figure>
+
+        <h3 class="sub">Des questions techniques, posées simplement</h3>
+        <p>Le questionnaire a été construit en groupe, avec l’équipe commerciale : elle posait chaque jour les mêmes questions aux clients au téléphone. Mon rôle était d’en faire un parcours clair. Les questions sont réparties en quatre étapes (bornes, installation, projet, coordonnées), avec une barre de progression toujours visible.</p>
+        <ol class="decisions">
+          <li><span><strong>Des choix plutôt que des champs.</strong> On clique sur une carte ou une option, presque jamais on ne tape.</span></li>
+          <li><span><strong>Le droit de ne pas savoir.</strong> Les questions difficiles proposent « Je ne sais pas » et une aide accessible d’un clic.</span></li>
+          <li><span><strong>Deux entrées dès l’accueil.</strong> Particulier ou professionnel : les questions s’adaptent au public.</span></li>
+        </ol>
+
+        <h3 class="sub">Une borne, un installateur, un prix</h3>
+        <p>Les résultats réunissent sur une même page les bornes conseillées et les installateurs, que l’on peut trier par prix, date d’installation ou distance. Le récapitulatif détaille ensuite chaque poste : la borne, l’installation, les accessoires et les aides financières, jusqu’au coût final une fois le crédit d’impôt déduit.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/charge-in/mockup-resultats.jpg" alt="À gauche, la page de résultats avec un carrousel de bornes et une grille d’installateurs filtrables. À droite, le récapitulatif : borne, installateur, accessoires, aides financières et coût de revient." loading="lazy">
+          <figcaption>Les résultats, puis le récapitulatif chiffré avant validation.</figcaption>
+        </figure>
+        <p>J’ai aussi conçu les écrans qu’on oublie souvent : le chargement qui explique ce qui se passe, l’absence de résultat, le compte déjà existant et la page introuvable.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/charge-in/mockup-cas.jpg" alt="Quatre écrans : le chargement en quatre étapes, Aucun résultat, Ton compte existe déjà, et Cette page n’existe pas." loading="lazy">
+          <figcaption>Le chargement et les cas particuliers.</figcaption>
+        </figure>
+      </section>
+
+      <section class="step" id="site">
+        <h2><span class="n">3</span>Le site et l’espace client</h2>
+        <p>Le site amène chaque public vers le comparateur. J’ai conçu seize pages : une page par type de projet (maison, entreprise, copropriété, hôtel), des pages par ville, un blog, une FAQ et les pages de l’entreprise. Chaque page de projet répète le même schéma : une promesse, trois chiffres rassurants, les étapes, puis le bouton vers le comparateur.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/charge-in/mockup-site.jpg" alt="Quatre pages du site Charge-In : l’accueil, Borne de recharge pour maison, pour entreprise et pour copropriété." loading="lazy">
+          <figcaption>L’accueil et trois pages par type de projet.</figcaption>
+        </figure>
+
+        <h3 class="sub">Après le comparateur, l’espace client</h3>
+        <p>Une fois le dossier créé, le client retrouve son projet dans un espace personnel. L’accueil montre où il en est, en quatre étapes : choisir sa borne, choisir son installateur, transmettre ses documents, finaliser le devis. L’envoi des documents (facture d’électricité, photo du tableau…) indique clairement ce qui est obligatoire, ce qui est parti et ce qui a échoué.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/charge-in/mockup-espace.jpg" alt="Deux écrans de l’espace client : le suivi du projet en quatre étapes avec la borne choisie, et la page Mes documents avec les dépôts de fichiers." loading="lazy">
+          <figcaption>Le suivi du projet et l’envoi des documents.</figcaption>
+        </figure>
+      </section>
+
+      <section class="step" id="systeme">
+        <h2><span class="n">4</span>Un système commun</h2>
+        <p>Comparateur, site et espace client sont trois produits, mais une seule marque. J’ai construit un design system partagé : couleurs, typographie Plus Jakarta Sans, boutons, cartes, champs et icônes. Les développeurs pouvaient ainsi réutiliser les mêmes composants partout, du comparateur au site WordPress.</p>
+
+        <h3 class="sub">Une nouvelle identité</h3>
+        <p>J’ai aussi conçu la nouvelle identité de Charge-In : un logo « CH » traversé d’un éclair, une palette qui associe un bleu profond, un turquoise et un gris anthracite, et la typographie Plus Jakarta Sans. Je l’ai déclinée sur le site, en affichage et sur des supports imprimés.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/charge-in/identite.jpg" alt="Planche d’identité de Charge-In : palette bleu, turquoise et gris anthracite, logo, typographie Plus Jakarta Sans, affiches et tote bag." loading="lazy">
+          <figcaption>La planche d’identité : palette, logo, typographie et déclinaisons.</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img class="shot" src="assets/charge-in/site-v2.jpg" alt="Accueil du site Charge-In avec la nouvelle identité : fond bleu nuit, titre Trouvez la borne de recharge parfaite pour votre installation, bouton Je compare les offres." loading="lazy">
+          <figcaption>L’accueil du site avec la nouvelle identité.</figcaption>
+        </figure>
+      </section>
+
+      <section class="step" id="resultat">
+        <h2><span class="n">5</span>Résultat</h2>
+        <p>Le site, le comparateur et l’espace client ont été mis en ligne et sont restés en service jusqu’à la fermeture de l’entreprise.</p>
+        <div class="retenu">
+          <h3><span class="hl">Ce que j’en retiens</span></h3>
+          <p>Il faut savoir être multitâche. Entre les sites, les réseaux sociaux, les affiches et les contenus, j’ai dû développer des compétences que je n’avais pas au départ : un vrai plus, mais aussi un grand défi.</p>
+          <p>J’ai aussi appris à défendre mes choix. Face à un chef de projet plus expérimenté, convaincu d’avoir déjà pensé à tout, je devais argumenter chaque décision de design pour la faire entendre. Ce n’était pas toujours simple.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <a class="next" id="projet-suivant" href="projet-oeil-de-la-nuit.html">
+      <div class="art art-img" aria-hidden="true">
+        <img src="assets/oeil/mockup-hero.jpg" alt="">
+      </div>
+      <div>
+        <h2>Transformer le Jardin Public en terrain de jeu</h2>
+        <span class="read">Projet suivant <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="cc-text">
+    <h2>Un projet, une question&nbsp;?</h2>
+        <p>Disponible en CDI, CDD ou freelance, basée à Bordeaux (télétravail possible).</p>
+      </div>
+    <div class="contact-row">
+      <span class="email">
+        <a href="mailto:rousseau.laurena@gmail.com">rousseau.laurena@gmail.com</a>
+        <button class="copy" type="button" data-copy="rousseau.laurena@gmail.com">
+          <span class="when-idle"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copier</span>
+          <span class="when-done"><svg aria-hidden="true"><use href="#i-check"/></svg>Copié</span>
+        </button>
+        <span class="visually-hidden" data-copy-status aria-live="polite"></span>
+      </span>
+      <a class="pill-link" href="https://www.linkedin.com/in/laurena-rousseau/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a class="pill-link" href="assets/cv-laurena-rousseau.pdf" download>CV (PDF) <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+    </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Laurena Rousseau · <a href="mentions-legales.html">Mentions légales</a></span>
+      <span>Bordeaux · il est <span class="mono" data-clock>14:32</span> ici</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

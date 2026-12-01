@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rassembler la veille hi‑fi d’un club en une newsletter par semaine — Laurena Rousseau</title>
+  <meta name="description" content="Étude de cas : un workflow n8n qui réunit la veille hi-fi du Club Hi-Fi dans une newsletter hebdomadaire triée et résumée par une IA.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <script>try{var p=new URLSearchParams(location.search).get("palette");if(p===null)p=localStorage.getItem("palette");if(p===null)p="pierre";if(p)document.documentElement.dataset.theme=p;var m=new URLSearchParams(location.search).get("mode");if(m===null)m=localStorage.getItem("mode");if(m==="dark")document.documentElement.dataset.mode="dark";var g=new URLSearchParams(location.search).get("bg");if(g===null)g=localStorage.getItem("bg");if(g===null)g="g";if(g)document.documentElement.dataset.bg=g;if(localStorage.getItem("motion")==="off")document.documentElement.classList.add("no-motion");addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("from-nav")});}catch(e){}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=3">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=20261202f">
+  <script src="assets/app.js?v=20261202f" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></g></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g></symbol>
+</svg>
+
+<a class="skip" href="#etapes">Aller au processus</a>
+
+<a class="me" href="index.html" aria-label="Laurena Rousseau, accueil"><img src="assets/photo/avatar.webp" alt="" width="160" height="160"></a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="index.html">Laurena Rousseau</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="index.html#projets" aria-current="page">Projets</a>
+  <a href="a-propos.html">À propos</a>
+  <a class="cta" href="#contact">Contact <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+</nav>
+<div class="prefs-bar" role="group" aria-label="Préférences d’affichage">
+<button type="button" class="motion-toggle" aria-pressed="false" aria-label="Couper les animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button type="button" class="mode-toggle" aria-label="Passer en mode sombre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+</div>
+
+<main>
+  <header class="case-head wrap">
+    <a class="back" href="index.html#projets"><svg aria-hidden="true"><use href="#i-left"/></svg>Tous les projets</a>
+    <h1>Rassembler la veille hi‑fi d’un club en une newsletter par semaine</h1>
+    <p class="lede">Maël, gérant du Club Hi-Fi, passait sa semaine à surveiller des sites spécialisés pour repérer les nouveautés. J’ai conçu une newsletter qui se lit en quelques minutes, et le workflow n8n qui la produit chaque semaine : collecte des sources, tri et résumé par une IA, envoi.</p>
+
+    <dl class="facts">
+      <div><dt>Mon rôle</dt><dd>Conception de la newsletter et du workflow</dd></div>
+      <div><dt>Durée</dt><dd>2 jours, oct. 2026</dd></div>
+      <div><dt>Client</dt><dd>Club Hi-Fi, Bordeaux</dd></div>
+      <div><dt>Outils</dt><dd>n8n · Gemini</dd></div>
+      <div><dt>Statut</dt><dd>En test avec le client</dd></div>
+    </dl>
+
+    <div class="case-visual">
+      <div class="art art-img">
+        <img src="assets/club-hifi/mockup-newsletter.png" alt="La newsletter de veille du Club Hi-Fi, ouverte dans une boîte mail sur ordinateur et sur un téléphone.">
+      </div>
+    </div>
+
+    <section class="brief" aria-label="En bref">
+      <div>
+        <h2>Le problème</h2>
+        <p>Le gérant vérifiait lui-même, tout au long de la semaine, les sites et les newsletters qui parlent des nouveautés hi-fi. Une veille utile, mais répétitive et chronophage.</p>
+      </div>
+      <div>
+        <h2>Ce que j’ai fait</h2>
+        <p>Une newsletter pensée pour une lecture rapide, et un workflow n8n qui la remplit chaque semaine : sources réunies, articles triés et résumés par une IA, envoi automatique.</p>
+      </div>
+      <div>
+        <h2>Le résultat</h2>
+        <div class="delta">
+          <div><span>Avant</span><span class="mono">4 sites à la main</span></div>
+          <div><span>Maintenant</span><span class="mono">1 e-mail / semaine</span></div>
+          <div><span>Statut</span><span class="mono">en test, 2 jours</span></div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <div class="case-body wrap" id="etapes">
+    <nav class="toc" aria-label="Étapes du projet" data-toc>
+      <div class="list">
+      <span class="indicator" aria-hidden="true"></span>
+      <ol>
+        <li><a href="#comprendre"><span class="n">1</span>Comprendre</a></li>
+        <li><a href="#newsletter"><span class="n">2</span>Concevoir la newsletter</a></li>
+        <li><a href="#automatiser"><span class="n">3</span>Automatiser</a></li>
+        <li><a href="#resultat"><span class="n">4</span>Résultat</a></li>
+      </ol>
+      </div>
+    </nav>
+
+    <div class="steps">
+      <section class="step" id="comprendre">
+        <h2><span class="n">1</span>Comprendre</h2>
+        <p>Le Club Hi-Fi est une enseigne de haute-fidélité et de home cinéma haut de gamme, avec des magasins à Bordeaux, en Vendée et à Rennes. Maël, son gérant, suivait lui-même la veille sur les nouveautés : il passait d’un site à l’autre, lisait les pages d’actualité et parcourait les newsletters spécialisées, tout au long de la semaine.</p>
+        <figure data-reveal>
+          <div class="routine-wrap">
+            <div class="routine">
+              <div class="row">
+                <p class="label">Avant<span>à la main</span></p>
+                <div class="week" aria-label="Avant : des consultations de sites réparties sur toute la semaine">
+                  <div class="day"><b>lun.</b><i>ON-mag</i><i>Hi-Fi+</i></div>
+                  <div class="day"><b>mar.</b><i>McIntosh</i></div>
+                  <div class="day"><b>mer.</b><i>ON-mag</i><i>Absolute Sound</i></div>
+                  <div class="day"><b>jeu.</b><i>Hi-Fi+</i><i>newsletters</i></div>
+                  <div class="day"><b>ven.</b><i>ON-mag</i><i>McIntosh</i></div>
+                  <div class="day"><b>sam.</b></div>
+                  <div class="day"><b>dim.</b></div>
+                </div>
+              </div>
+              <div class="row">
+                <p class="label">Après<span>automatisé</span></p>
+                <div class="week" aria-label="Après : un seul e-mail par semaine">
+                  <div class="day mail"><b>1 jour</b><i>Veille hi‑fi</i><i>tout trié</i></div>
+                  <div class="day"></div><div class="day"></div><div class="day"></div><div class="day"></div><div class="day"></div><div class="day"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Schéma de principe : une veille éparpillée sur la semaine, remplacée par un seul e-mail. Le jour d’envoi reste à fixer avec lui.</figcaption>
+        </figure>
+        <p>Avec Maël, j’ai listé ce qu’il lit et ce qu’il y cherche : des médias spécialisés, français et anglais, et les pages d’actualité de certaines marques. Ses sujets : électroniques et enceintes haut de gamme, sources numériques, platines vinyle, home cinéma, acoustique et formats immersifs. Ce qui ne l’intéresse pas : smartphones, entrée de gamme, bons plans et promotions.</p>
+        <div class="retenu">
+          <h3><span class="hl">Le vrai besoin</span></h3>
+          <p>Le gérant n’avait pas besoin de plus d’informations, mais de les recevoir triées, en français, au même endroit. Le vrai produit, c’est la newsletter qu’il lit : elle devait se parcourir en quelques minutes et lui dire pourquoi chaque article compte pour son activité.</p>
+        </div>
+      </section>
+
+      <section class="step" id="newsletter">
+        <h2><span class="n">2</span>Concevoir la newsletter</h2>
+        <p>Avant de penser automatisation, j’ai conçu ce que le gérant allait recevoir. Chaque choix répond à une même contrainte : il la lit entre deux rendez-vous, souvent sur son téléphone.</p>
+        <figure data-reveal>
+          <div class="annotated">
+            <div class="pic">
+              <img src="assets/club-hifi/newsletter-annotee.png" alt="Le haut de la newsletter : en-tête avec la date, encart À retenir, puis la section Nouveautés produits avec la source, le titre, le résumé et le bouton Lire l’article.">
+              <span class="pin" style="--y:19%" aria-hidden="true">1</span>
+              <span class="pin" style="--y:30%" aria-hidden="true">2</span>
+              <span class="pin" style="--y:51.5%" aria-hidden="true">3</span>
+              <span class="pin" style="--y:57.5%" aria-hidden="true">4</span>
+              <span class="pin" style="--y:64%" aria-hidden="true">5</span>
+              <span class="pin" style="--y:70.5%" aria-hidden="true">6</span>
+            </div>
+            <ol class="notes-list">
+              <li><div><strong>Une date, pas un numéro.</strong><p>Il sait tout de suite de quelle semaine il s’agit.</p></div></li>
+              <li><div><strong>L’essentiel d’abord.</strong><p>Trois points de 20 mots au plus : s’il n’a que trente secondes, il a l’important.</p></div></li>
+              <li><div><strong>Trois sections fixes.</strong><p>Nouveautés, tests, actualités, toujours dans cet ordre, cinq articles au plus chacune : il apprend où regarder.</p></div></li>
+              <li><div><strong>La source avant le titre.</strong><p>En rouge, pour savoir d’où vient l’information avant de la lire.</p></div></li>
+              <li><div><strong>Un résumé qui dit pourquoi.</strong><p>Pas seulement de quoi parle l’article, mais en quoi il compte pour le club. En français, même si la source est en anglais.</p></div></li>
+              <li><div><strong>Un seul bouton par article.</strong><p>Il renvoie à la source exacte, pour lire la suite seulement si ça l’intéresse.</p></div></li>
+            </ol>
+          </div>
+          <figcaption>Mise en page réelle produite par le workflow ; contenu des articles d’exemple.</figcaption>
+        </figure>
+        <p>Deux cas limites étaient prévus dès le départ. Une semaine calme ne casse pas la newsletter : une section vide affiche « Rien à signaler cette semaine » au lieu de disparaître. Et l’e-mail reprend la charte du club (noir, rouge, police Manrope), pour qu’il le reconnaisse au premier coup d’œil dans sa boîte.</p>
+        <p>Le contenu change chaque semaine, la forme jamais : c’est ce qui permet de lire vite, en sachant où chercher avant même d’ouvrir l’e-mail.</p>
+      </section>
+
+      <section class="step" id="automatiser">
+        <h2><span class="n">3</span>Automatiser</h2>
+        <p>C’était mon premier workflow n8n réalisé pour un client. Je l’ai découpé en quatre temps : collecter, préparer, trier avec l’IA, envoyer.</p>
+        <figure data-reveal>
+          <div class="diagram">
+            <svg class="wf" viewBox="0 0 760 780" role="img" aria-labelledby="wf-titre wf-desc">
+              <title id="wf-titre">Schéma du workflow de veille</title>
+              <desc id="wf-desc">Un déclencheur lance la lecture de quatre sources : ON-mag, Hi-Fi+ et The Absolute Sound par flux RSS, McIntosh par lecture de sa page web. Stereophile a été retiré car bloqué. Les articles sont fusionnés, filtrés sur les 7 derniers jours puis regroupés en un seul lot. L’IA Gemini les trie, les classe, les traduit et les résume. Le résultat est mis en page aux couleurs du Club Hi-Fi puis envoyé par e-mail au gérant.</desc>
+              <defs>
+                <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0 0L10 5L0 10z"/></marker>
+              </defs>
+
+              <text class="zone" x="16" y="36">Déclencher</text>
+              <text class="zone" x="176" y="36">1 · Collecter</text>
+              <text class="zone" x="500" y="36">2 · Préparer</text>
+
+              <rect class="box" x="16" y="170" width="136" height="96" rx="12"/>
+              <text class="t" x="30" y="206">Déclencheur</text>
+              <text class="s" x="30" y="228">manuel en test,</text>
+              <text class="s" x="30" y="246">puis hebdomadaire</text>
+
+              <path class="link" d="M152 218 C164 218 164 91 174 91" marker-end="url(#fl)"/>
+              <path class="link" d="M152 218 C164 218 164 169 174 169" marker-end="url(#fl)"/>
+              <path class="link" d="M152 218 C164 218 164 247 174 247" marker-end="url(#fl)"/>
+              <path class="link" d="M152 218 C164 218 164 325 174 325" marker-end="url(#fl)"/>
+
+              <rect class="box" x="176" y="60" width="230" height="62" rx="12"/>
+              <text class="t" x="192" y="87">ON-mag</text><text class="s" x="192" y="107">Flux RSS · français</text>
+              <rect class="box" x="176" y="138" width="230" height="62" rx="12"/>
+              <text class="t" x="192" y="165">Hi-Fi+</text><text class="s" x="192" y="185">Flux RSS · anglais</text>
+              <rect class="box" x="176" y="216" width="230" height="62" rx="12"/>
+              <text class="t" x="192" y="243">The Absolute Sound</text><text class="s" x="192" y="263">Flux RSS · anglais</text>
+              <rect class="box" x="176" y="294" width="230" height="62" rx="12"/>
+              <text class="t" x="192" y="321">McIntosh</text><text class="s" x="192" y="341">Page sans flux, lue en HTML</text>
+              <rect class="box off" x="176" y="380" width="230" height="54" rx="12"/>
+              <text class="off-t" x="192" y="403">Stereophile : retiré</text><text class="s" x="192" y="422">bloqué par Cloudflare</text>
+
+              <path class="link" d="M406 91 C453 91 453 130 498 130" marker-end="url(#fl)"/>
+              <path class="link" d="M406 169 C453 169 453 130 498 130"/>
+              <path class="link" d="M406 247 C453 247 453 130 498 130"/>
+              <path class="link" d="M406 325 C453 325 453 130 498 130"/>
+
+              <rect class="box" x="500" y="100" width="244" height="60" rx="12"/>
+              <text class="t" x="516" y="126">Fusionner</text><text class="s" x="516" y="146">4 sources, un même format</text>
+              <path class="link" d="M622 160 V198" marker-end="url(#fl)"/>
+              <rect class="box" x="500" y="200" width="244" height="60" rx="12"/>
+              <text class="t" x="516" y="226">Garder la semaine</text><text class="s" x="516" y="246">articles des 7 derniers jours</text>
+              <path class="link" d="M622 260 V298" marker-end="url(#fl)"/>
+              <rect class="box" x="500" y="300" width="244" height="60" rx="12"/>
+              <text class="t" x="516" y="326">Regrouper</text><text class="s" x="516" y="346">un seul lot, un seul appel IA</text>
+
+              <path class="link" d="M622 360 V460 H316 V506" marker-end="url(#fl)"/>
+
+              <text class="zone" x="176" y="494">3 · Trier avec l’IA</text>
+              <text class="zone" x="500" y="494">4 · Envoyer</text>
+
+              <rect class="box ai" x="176" y="510" width="280" height="210" rx="16"/>
+              <text class="t on-ai" x="198" y="546">Gemini</text>
+              <text class="s on-ai" x="198" y="578">Garde ce qui concerne le club</text>
+              <text class="s on-ai" x="198" y="602">Classe en 3 sections</text>
+              <text class="s on-ai" x="198" y="626">Traduit en français</text>
+              <text class="s on-ai" x="198" y="650">Résume en 1 à 2 phrases</text>
+              <text class="s on-ai" x="198" y="674">Sort 3 points à retenir</text>
+              <text class="s on-ai" x="198" y="698">Répond en JSON</text>
+
+              <path class="link" d="M456 615 C478 615 478 565 498 565" marker-end="url(#fl)"/>
+              <rect class="box" x="500" y="530" width="244" height="70" rx="12"/>
+              <text class="t" x="516" y="560">Mise en page</text><text class="s" x="516" y="582">charte du Club Hi-Fi</text>
+              <path class="link" d="M622 600 V638" marker-end="url(#fl)"/>
+              <rect class="box" x="500" y="640" width="244" height="70" rx="12"/>
+              <text class="t" x="516" y="670">E-mail à Maël</text><text class="s" x="516" y="692">envoyé par Gmail</text>
+
+              <text class="s" x="16" y="762">Chaque source ressort avec les mêmes champs : source, type, langue, titre, lien, date, résumé.</text>
+            </svg>
+          </div>
+          <figcaption>Le workflow redessiné à partir des nœuds réels. Sur petit écran, le schéma défile horizontalement.</figcaption>
+        </figure>
+        <ol class="decisions">
+          <li><span><strong>Un seul appel à l’IA par semaine.</strong> Tous les articles sont regroupés avant d’être envoyés à Gemini, en une fois. C’est plus rapide, et ça tient dans l’offre gratuite du modèle.</span></li>
+          <li><span><strong>L’IA trie, le code met en page.</strong> L’IA renvoie seulement des données structurées ; la mise en page est faite par du code. La newsletter garde ainsi toujours la forme conçue plus haut.</span></li>
+        </ol>
+
+        <h3 class="sub">Des sources toutes différentes</h3>
+        <p>La vraie difficulté : chaque source donne ses articles sous une forme différente. J’ai ramené chacune aux mêmes champs (source, type, langue, titre, lien, date, résumé), et si une source ne répond pas, le workflow continue sans elle.</p>
+        <figure data-reveal>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Sources du workflow, défilable horizontalement">
+          <table class="test">
+            <caption class="visually-hidden">Les sources du workflow et la façon dont chacune est lue</caption>
+            <thead><tr><th scope="col">Source</th><th scope="col">Format d’origine</th><th scope="col">Langue</th><th scope="col">Comment je l’ai lue</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ON-mag</th><td>Flux RSS</td><td>Français</td><td><span class="res ok">Lecture du flux</span></td></tr>
+              <tr><th scope="row">Hi-Fi+</th><td>Flux RSS</td><td>Anglais</td><td><span class="res ok">Lecture du flux</span></td></tr>
+              <tr><th scope="row">The Absolute Sound</th><td>Flux RSS</td><td>Anglais</td><td><span class="res ok">Lecture du flux</span></td></tr>
+              <tr><th scope="row">McIntosh</th><td>Page web, sans flux</td><td>Anglais</td><td><span class="res aide">Page lue en HTML, dates converties en code</span></td></tr>
+              <tr><th scope="row">Stereophile</th><td>Page web</td><td>Anglais</td><td><span class="res ko">Retirée : bloquée par Cloudflare</span></td></tr>
+            </tbody>
+          </table>
+          </div>
+          <figcaption>Pour McIntosh, qui ne propose pas de flux RSS, j’ai récupéré la page d’actualités, extrait titres, liens et dates, puis remis les dates au bon format avec un petit script.</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img class="shot" src="assets/club-hifi/workflow-n8n.png" alt="Le workflow dans l’éditeur n8n : quatre branches de collecte, puis fusion, filtre, IA et envoi, avec des notes de documentation." loading="lazy">
+          <figcaption>Le workflow dans n8n. J’ai documenté chaque étape dans des notes, au-dessus des nœuds concernés, pour que la suite puisse être reprise.</figcaption>
+        </figure>
+
+        <h3 class="sub">Encadrer l’IA</h3>
+        <p>Une newsletter qui invente un prix ou une caractéristique ferait perdre toute confiance au lecteur. J’ai donc écrit des consignes précises : le contexte du club, ses marques, ses sujets, et des règles strictes sur ce que l’IA a le droit de faire.</p>
+        <figure data-reveal>
+          <blockquote class="prompt">
+            <p><span class="k">1.</span> Garde uniquement les articles utiles pour son activité. Ignore les smartphones, les produits grand public d’entrée de gamme, les bons plans, les promotions…</p>
+            <p><span class="k">3.</span> Traduis le titre en français s’il est en anglais ; écris un résumé de 1 à 2 phrases, en expliquant pourquoi c’est utile pour son activité ; recopie le lien exact fourni, sans le modifier.</p>
+            <p><span class="k">4.</span> N’invente aucun prix, disponibilité, caractéristique technique ou compatibilité qui ne figure pas explicitement dans l’article.</p>
+          </blockquote>
+          <figcaption>Extraits des consignes données à l’IA.</figcaption>
+        </figure>
+        <div class="retenu">
+          <h3><span class="hl">Le garde-fou</span></h3>
+          <p>Avec une offre gratuite, aucune donnée confidentielle ne doit passer par l’IA : seuls des articles publics lui sont envoyés. Et la liste des marques du catalogue reste à confirmer avec le gérant, pour que le tri colle vraiment à ce qu’il vend.</p>
+        </div>
+      </section>
+
+      <section class="step" id="resultat">
+        <h2><span class="n">4</span>Résultat et suite</h2>
+        <p>En deux jours, le workflow fonctionne de bout en bout : il collecte, trie, résume et met en page la newsletter. Maël la teste, et m’a autorisée à présenter le projet ici.</p>
+        <figure data-reveal>
+          <div class="duo">
+            <img class="shot" src="assets/club-hifi/newsletter-ordinateur.png" alt="La newsletter complète : en-tête noir avec le logo du club, encart À retenir, puis les sections Nouveautés produits, Tests presse et Actualités du secteur." loading="lazy">
+            <img class="shot" src="assets/club-hifi/newsletter-mobile.png" alt="La même newsletter sur un écran de téléphone." loading="lazy">
+          </div>
+          <figcaption>La newsletter générée par le workflow, sur ordinateur et sur mobile. Mise en page réelle ; contenu des articles d’exemple. Si une section est vide, elle affiche « Rien à signaler cette semaine ».</figcaption>
+        </figure>
+        <div class="quote-todo">
+          <p class="q">Le retour de Maël après ses tests viendra ici.</p>
+          <p class="who">À compléter : ce qu’il en pense, et le temps qu’il passait sur sa veille avant.</p>
+        </div>
+        <p style="margin-top:32px"><strong>Prochaines étapes</strong> : programmer l’envoi chaque semaine, ajouter les sources que le gérant m’a envoyées, valider avec lui la liste des marques, tester un format quotidien en plus du récapitulatif, puis héberger le workflow à son nom.</p>
+        <div class="retenu">
+          <h3><span class="hl">Ce que je referais autrement</span></h3>
+          <p>Aujourd’hui, chaque source a son propre traitement : en ajouter une demande une nouvelle branche dans le workflow. Pour la suite, je mettrais en place un tableau directement dans l’interface de n8n : il suffirait d’y coller l’URL d’un site pour que son flux RSS soit lu et traité comme les autres. Le gérant pourrait alors faire évoluer ses sources lui-même, sans toucher au workflow.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <a class="next" id="projet-suivant" href="projet-centres-animation.html">
+      <div class="art art-img" aria-hidden="true">
+        <img src="assets/centres/cover.jpg" alt="">
+      </div>
+      <div>
+        <h2>Rendre le site des Centres d’Animation utile au quotidien</h2>
+        <span class="read">Projet suivant <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="cc-text">
+    <h2>Un projet, une question&nbsp;?</h2>
+        <p>Disponible en CDI, CDD ou freelance, basée à Bordeaux (télétravail possible).</p>
+      </div>
+    <div class="contact-row">
+      <span class="email">
+        <a href="mailto:rousseau.laurena@gmail.com">rousseau.laurena@gmail.com</a>
+        <button class="copy" type="button" data-copy="rousseau.laurena@gmail.com">
+          <span class="when-idle"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copier</span>
+          <span class="when-done"><svg aria-hidden="true"><use href="#i-check"/></svg>Copié</span>
+        </button>
+        <span class="visually-hidden" data-copy-status aria-live="polite"></span>
+      </span>
+      <a class="pill-link" href="https://www.linkedin.com/in/laurena-rousseau/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a class="pill-link" href="assets/cv-laurena-rousseau.pdf" download>CV (PDF) <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+    </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Laurena Rousseau · <a href="mentions-legales.html">Mentions légales</a></span>
+      <span>Bordeaux · il est <span class="mono" data-clock>14:32</span> ici</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concevoir en quatre jours l’app d’une lampe qui imite le soleil — Laurena Rousseau</title>
+  <meta name="description" content="Étude de cas Arits : prioriser l’activation des lampes, passer des wireframes aux maquettes et concevoir une quarantaine d’écrans en quatre jours.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <script>try{var p=new URLSearchParams(location.search).get("palette");if(p===null)p=localStorage.getItem("palette");if(p===null)p="pierre";if(p)document.documentElement.dataset.theme=p;var m=new URLSearchParams(location.search).get("mode");if(m===null)m=localStorage.getItem("mode");if(m==="dark")document.documentElement.dataset.mode="dark";var g=new URLSearchParams(location.search).get("bg");if(g===null)g=localStorage.getItem("bg");if(g===null)g="g";if(g)document.documentElement.dataset.bg=g;if(localStorage.getItem("motion")==="off")document.documentElement.classList.add("no-motion");addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("from-nav")});}catch(e){}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=3">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=20261202f">
+  <script src="assets/app.js?v=20261202f" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></g></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g></symbol>
+</svg>
+
+<a class="skip" href="#etapes">Aller au processus</a>
+
+<a class="me" href="index.html" aria-label="Laurena Rousseau, accueil"><img src="assets/photo/avatar.webp" alt="" width="160" height="160"></a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="index.html">Laurena Rousseau</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="index.html#projets" aria-current="page">Projets</a>
+  <a href="a-propos.html">À propos</a>
+  <a class="cta" href="#contact">Contact <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+</nav>
+<div class="prefs-bar" role="group" aria-label="Préférences d’affichage">
+<button type="button" class="motion-toggle" aria-pressed="false" aria-label="Couper les animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button type="button" class="mode-toggle" aria-label="Passer en mode sombre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+</div>
+
+<main>
+  <header class="case-head wrap">
+    <a class="back" href="index.html#projets"><svg aria-hidden="true"><use href="#i-left"/></svg>Tous les projets</a>
+    <h1>Concevoir en quatre jours l’app d’une lampe qui imite le soleil</h1>
+    <p class="lede">Arits fabrique une lampe qui reproduit la lumière naturelle du jour. Pour notre workshop de fin d’année, avec un vrai client, mon équipe devait créer tout l’univers autour du produit. J’ai pris en charge Eguzkia, l’application qui pilote les lampes : une quarantaine d’écrans en quatre jours, des wireframes aux maquettes finales.</p>
+
+    <dl class="facts">
+      <div><dt>Mon rôle</dt><dd>UX/UI de l’application, participation à la DA</dd></div>
+      <div><dt>Durée</dt><dd>4 jours de production, 2024</dd></div>
+      <div><dt>Équipe</dt><dd>4 personnes</dd></div>
+      <div><dt>Client</dt><dd>Arits, fabricant de lampes</dd></div>
+      <div><dt>Cadre</dt><dd>Workshop de fin d’année, MBA</dd></div>
+    </dl>
+
+    <div class="case-visual">
+      <div class="art art-img">
+        <img src="assets/arits/mockup-hero.jpg" alt="Le logo Arits en blanc, centré sur un soleil orangé, comme sur l’écran d’ouverture de l’application.">
+      </div>
+    </div>
+
+    <section class="brief" aria-label="En bref">
+      <div>
+        <h2>Le problème</h2>
+        <p>Une lampe pensée pour le bien-être, mais aucun moyen simple de la régler au quotidien. Et quatre jours pour concevoir l’application.</p>
+      </div>
+      <div>
+        <h2>Ce que j’ai fait</h2>
+        <p>J’ai d’abord traité l’activation d’une lampe, puis le reste de l’application. À chaque fois, les wireframes avant les maquettes.</p>
+      </div>
+      <div>
+        <h2>Le résultat</h2>
+        <div class="delta">
+          <div><span>Écrans conçus</span><span class="mono">~40</span></div>
+          <div><span>Délai</span><span class="mono">4 jours</span></div>
+          <div><span>Parcours prioritaire</span><span class="mono">activation</span></div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <div class="case-body wrap" id="etapes">
+    <nav class="toc" aria-label="Étapes du projet" data-toc>
+      <div class="list">
+      <span class="indicator" aria-hidden="true"></span>
+      <ol>
+        <li><a href="#comprendre"><span class="n">1</span>Comprendre</a></li>
+        <li><a href="#activation"><span class="n">2</span>Prioriser l’activation</a></li>
+        <li><a href="#app"><span class="n">3</span>Compléter l’app</a></li>
+        <li><a href="#resultat"><span class="n">4</span>Résultat</a></li>
+      </ol>
+      </div>
+    </nav>
+
+    <div class="steps">
+      <section class="step" id="comprendre">
+        <h2><span class="n">1</span>Comprendre</h2>
+        <p>Arits fabrique des lampes qui reproduisent la lumière du soleil : elles accompagnent le réveil et l’endormissement, et suivent le rythme naturel de la journée. Le produit existait déjà. Il manquait tout l’univers autour : une direction artistique plus chaleureuse, le packaging, la notice, et une application mobile pour personnaliser les lampes.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/arits/lampe.jpg" alt="Une lampe Arits allumée, lumière orangée, posée sur une table en bois." loading="lazy">
+          <figcaption>La lampe Arits. L’application devait permettre de la régler sans effort.</figcaption>
+        </figure>
+        <p>C’était notre workshop de fin d’année de MBA, avec un client réel. Nous étions quatre et nous nous sommes réparti le travail : j’ai pris en charge l’application, baptisée Eguzkia (« le soleil » en basque), et j’ai un peu participé au packaging et à la direction artistique, qui n’étaient pas mon domaine principal.</p>
+        <div class="retenu">
+          <h3><span class="hl">La contrainte</span></h3>
+          <p>Quatre jours de production, avec des allers-retours avec le client. Impossible de tout concevoir avec le même soin : il fallait choisir par où commencer.</p>
+        </div>
+      </section>
+
+      <section class="step" id="activation">
+        <h2><span class="n">2</span>Prioriser l’activation</h2>
+        <p>Nous avons commencé par l’activation d’une lampe : c’est le premier contact avec l’application, et sans elle, rien d’autre ne fonctionne. Le parcours tient en six étapes, de la connexion Bluetooth au réglage du réveil.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/arits/mockup-activation.jpg" alt="Les six écrans de l’activation : activer le Bluetooth, détecter les lampes, choisir sa lampe, lui donner un surnom, choisir un objectif, régler l’heure de réveil." loading="lazy">
+          <figcaption>L’activation : Bluetooth, détection, choix de la lampe, surnom, objectif, réveil.</figcaption>
+        </figure>
+        <ol class="decisions">
+          <li><span><strong>L’app trouve la lampe toute seule.</strong> Elle détecte les lampes Arits à proximité et les présente en carrousel, sans code à saisir.</span></li>
+          <li><span><strong>Un objectif plutôt qu’un réglage technique.</strong> On ne demande pas une température de couleur, mais ce qu’on attend de sa lampe : mieux dormir, améliorer son humeur, se concentrer, réguler son rythme.</span></li>
+          <li><span><strong>Une question par écran.</strong> Chaque étape ne demande qu’une chose, avec un retour possible à la question précédente.</span></li>
+        </ol>
+
+        <h3 class="sub">Des wireframes aux maquettes</h3>
+        <p>Pour tenir les délais, j’ai d’abord posé tous les parcours en wireframes : le client et l’équipe pouvaient valider l’enchaînement avant que je passe du temps sur l’interface. Les maquettes ont ensuite repris la direction artistique de l’équipe, avec des dégradés orangés qui rappellent la lumière de la lampe.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/arits/wireframes-maquettes.jpg" alt="Quatre écrans en wireframe gris sur la ligne du haut et les mêmes écrans en maquette finale orange et crème sur la ligne du bas : Avant de commencer, Bienvenue, Objectifs, accueil avec le calendrier." loading="lazy">
+          <figcaption>En haut, les wireframes. En bas, les mêmes écrans en maquette finale.</figcaption>
+        </figure>
+      </section>
+
+      <section class="step" id="app">
+        <h2><span class="n">3</span>Compléter l’app</h2>
+        <p>Une fois l’activation posée, j’ai conçu le reste de l’application : un accueil qui montre les scènes du jour (réveil, coucher) et un calendrier, les lampes rangées par pièce, la fiche de chaque lampe avec sa température et sa puissance, et trois modes d’éclairage. La lumière circadienne suit la journée, la lumière statique se règle à la main, et « Stop Pensée » guide un exercice de respiration.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/arits/mockup-app.jpg" alt="Cinq écrans : l’accueil avec le calendrier des scènes, Mes lampes par pièce, le réglage de la lumière statique, les modes d’éclairage, et l’écran Stop Pensée." loading="lazy">
+          <figcaption>L’accueil, les lampes par pièce, la lumière statique, les modes d’éclairage et « Stop Pensée ».</figcaption>
+        </figure>
+
+        <h3 class="sub">Autour de l’app</h3>
+        <p>Le reste de l’équipe a décliné la même direction artistique sur le packaging en tubes kraft, la notice et les affiches. L’application reprend les mêmes dégradés et la même typographie, pour qu’on retrouve la marque d’un support à l’autre.</p>
+        <figure data-reveal>
+          <div class="trio">
+            <img src="assets/arits/packaging.jpg" alt="Packaging en tubes kraft avec dégradé orangé et logo Arits." loading="lazy">
+            <img src="assets/arits/notice.jpg" alt="La notice de la lampe, couverture orangée et pages intérieures." loading="lazy">
+            <img src="assets/arits/affiches.jpg" alt="Affiches Arits dans un intérieur, à côté d’une lampe allumée." loading="lazy">
+          </div>
+          <figcaption>Packaging, notice et affiches, réalisés par l’équipe.</figcaption>
+        </figure>
+      </section>
+
+      <section class="step" id="resultat">
+        <h2><span class="n">4</span>Résultat</h2>
+        <p>En quatre jours, j’ai livré une quarantaine d’écrans et un prototype cliquable, présentés au client avec le reste de l’univers de marque. Certaines idées sont restées sur le papier : nous avons préféré livrer peu de parcours, mais complets.</p>
+        <p>Le client était ravi : il a apprécié que nous gardions sa direction artistique, et la façon dont nous l’avons revisitée pour l’application.</p>
+        <p><a class="link-arrow" href="https://www.figma.com/proto/t5V2mAgTJLnuyVMUm3UgNL/Eguzkia-Application---Groupe-2?node-id=198-6028&amp;viewport=356%2C-137%2C0.07&amp;t=oRk5Lt15zrnXEy5g-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=198%3A6028&amp;page-id=198%3A652" target="_blank" rel="noopener">Voir le prototype Figma d’Eguzkia <svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
+        <div class="retenu">
+          <h3><span class="hl">Ce que j’en retiens</span></h3>
+          <p>Commencer par le parcours sans lequel rien ne fonctionne, puis poser tous les écrans en wireframes avant de passer aux maquettes : c’est ce qui m’a permis de livrer une quarantaine d’écrans en quatre jours. Sous une telle contrainte, je préfère quelques parcours complets à beaucoup d’écrans à moitié faits.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <a class="next" id="projet-suivant" href="projet-citeazen.html">
+      <div class="art art-img" aria-hidden="true">
+        <img src="assets/citeazen/mockup-hero.jpg" alt="">
+      </div>
+      <div>
+        <h2>Construire de zéro la stratégie d’une marque de thé</h2>
+        <span class="read">Projet suivant <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="cc-text">
+    <h2>Un projet, une question&nbsp;?</h2>
+        <p>Disponible en CDI, CDD ou freelance, basée à Bordeaux (télétravail possible).</p>
+      </div>
+    <div class="contact-row">
+      <span class="email">
+        <a href="mailto:rousseau.laurena@gmail.com">rousseau.laurena@gmail.com</a>
+        <button class="copy" type="button" data-copy="rousseau.laurena@gmail.com">
+          <span class="when-idle"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copier</span>
+          <span class="when-done"><svg aria-hidden="true"><use href="#i-check"/></svg>Copié</span>
+        </button>
+        <span class="visually-hidden" data-copy-status aria-live="polite"></span>
+      </span>
+      <a class="pill-link" href="https://www.linkedin.com/in/laurena-rousseau/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a class="pill-link" href="assets/cv-laurena-rousseau.pdf" download>CV (PDF) <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+    </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Laurena Rousseau · <a href="mentions-legales.html">Mentions légales</a></span>
+      <span>Bordeaux · il est <span class="mono" data-clock>14:32</span> ici</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

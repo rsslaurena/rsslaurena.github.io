@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Concevoir l’outil d’une start-up du bien-être au travail — Laurena Rousseau</title>
+  <meta name="description" content="Étude de cas Inscape : le site, le bilan de santé en ligne et l’espace pro d’un projet d’entreprise sur le bien-être au travail.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <script>try{var p=new URLSearchParams(location.search).get("palette");if(p===null)p=localStorage.getItem("palette");if(p===null)p="pierre";if(p)document.documentElement.dataset.theme=p;var m=new URLSearchParams(location.search).get("mode");if(m===null)m=localStorage.getItem("mode");if(m==="dark")document.documentElement.dataset.mode="dark";var g=new URLSearchParams(location.search).get("bg");if(g===null)g=localStorage.getItem("bg");if(g===null)g="g";if(g)document.documentElement.dataset.bg=g;if(localStorage.getItem("motion")==="off")document.documentElement.classList.add("no-motion");addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("from-nav")});}catch(e){}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=3">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=20261202f">
+  <script src="assets/app.js?v=20261202f" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></g></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g></symbol>
+</svg>
+
+<a class="skip" href="#etapes">Aller au processus</a>
+
+<a class="me" href="index.html" aria-label="Laurena Rousseau, accueil"><img src="assets/photo/avatar.webp" alt="" width="160" height="160"></a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="index.html">Laurena Rousseau</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="index.html#projets" aria-current="page">Projets</a>
+  <a href="a-propos.html">À propos</a>
+  <a class="cta" href="#contact">Contact <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+</nav>
+<div class="prefs-bar" role="group" aria-label="Préférences d’affichage">
+<button type="button" class="motion-toggle" aria-pressed="false" aria-label="Couper les animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button type="button" class="mode-toggle" aria-label="Passer en mode sombre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+</div>
+
+<main>
+  <header class="case-head wrap">
+    <a class="back" href="index.html#projets"><svg aria-hidden="true"><use href="#i-left"/></svg>Tous les projets</a>
+    <h1>Concevoir l’outil d’une start-up du bien-être au travail</h1>
+    <p class="lede">Inscape aide les entreprises à repérer ce qui ne va pas dans leurs équipes et à améliorer leur cohésion. Pendant deux ans de MBA, nous avons construit ce projet d’entreprise de l’idée jusqu’au produit. J’y étais la designer UX/UI : nous avons pensé le produit en équipe, et j’ai conçu presque tous les écrans du site, du bilan de santé en ligne et de l’espace pro.</p>
+
+    <dl class="facts">
+      <div><dt>Mon rôle</dt><dd>UX/UI designer</dd></div>
+      <div><dt>Durée</dt><dd>2 ans, 2023 – 2025</dd></div>
+      <div><dt>Équipe</dt><dd>Six personnes : quatre en direction artistique, deux en marketing digital</dd></div>
+      <div><dt>Cadre</dt><dd>Projet d’entreprise, MBA</dd></div>
+      <div><dt>Livrables</dt><dd>Site, bilan en ligne, espace pro</dd></div>
+    </dl>
+
+    <div class="case-visual">
+      <div class="art art-img">
+        <img src="assets/inscape/cover.jpg" alt="L’accueil du site Inscape : Un plan d’action sur-mesure pour transformer votre équipe, dans une fenêtre de navigateur.">
+      </div>
+    </div>
+
+    <section class="brief" aria-label="En bref">
+      <div>
+        <h2>Le problème</h2>
+        <p>Les entreprises veulent le bien-être de leurs équipes, mais savent rarement par où commencer, avec peu de temps et un budget serré.</p>
+      </div>
+      <div>
+        <h2>Ce que j’ai fait</h2>
+        <p>J’ai structuré les parcours et conçu les interfaces : le site, un bilan de santé gratuit pour se situer, et l’espace pro qui suit le plan d’action.</p>
+      </div>
+      <div>
+        <h2>Le résultat</h2>
+        <div class="delta">
+          <div><span>Produits conçus</span><span class="mono">3</span></div>
+          <div><span>Thèmes du bilan</span><span class="mono">3</span></div>
+          <div><span>Durée</span><span class="mono">2 ans</span></div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <div class="case-body wrap" id="etapes">
+    <nav class="toc" aria-label="Étapes du projet" data-toc>
+      <div class="list">
+      <span class="indicator" aria-hidden="true"></span>
+      <ol>
+        <li><a href="#probleme"><span class="n">1</span>Trouver le bon problème</a></li>
+        <li><a href="#cibles"><span class="n">2</span>Comprendre les cibles</a></li>
+        <li><a href="#site"><span class="n">3</span>Le site</a></li>
+        <li><a href="#bilan"><span class="n">4</span>Le bilan de santé</a></li>
+        <li><a href="#espace"><span class="n">5</span>L’espace pro</a></li>
+        <li><a href="#resultat"><span class="n">6</span>Résultat</a></li>
+      </ol>
+      </div>
+    </nav>
+
+    <div class="steps">
+      <section class="step" id="probleme">
+        <h2><span class="n">1</span>Trouver le bon problème</h2>
+        <p>Notre première idée était une application pour que les musiciens se rencontrent et jouent ensemble. L’analyse du marché a été peu concluante : nous avons d’abord pivoté vers des séminaires d’entreprise autour du voyage, puis abandonné cette piste, trop floue en coûts et en logistique. Nous nous sommes finalement concentrés sur le bien-être en entreprise, en gardant l’esprit séminaire.</p>
+        <p>Pour valider ce sujet, nous avons diffusé un questionnaire à un réseau d’entreprises : une vingtaine de réponses, de 25 à 44 ans, des assistants RH aux dirigeants, en passant par les managers et les chefs de projet.</p>
+        <ul class="stats" data-reveal>
+          <li><span class="big">70 %</span><span>citent la communication interne parmi les problèmes les plus fréquents, devant la surcharge de travail.</span></li>
+          <li><span class="big">20 %</span><span>seulement estiment que ces problèmes sont vraiment traités et résolus.</span></li>
+          <li><span class="big">75 %</span><span>ont déjà assisté à un séminaire qui ressemblait à une simple réunion business.</span></li>
+          <li><span class="big">90 %</span><span>jugent pertinente une plateforme de suivi avec des psychologues du travail et des coachs.</span></li>
+        </ul>
+        <div class="retenu">
+          <h3><span class="hl">Ce que nous en avons retenu</span></h3>
+          <p>Le problème n’était pas le manque de séminaires, mais l’absence de suivi après coup. Inscape devait accompagner l’entreprise dans la durée, pas seulement le temps d’un événement.</p>
+        </div>
+      </section>
+
+      <section class="step" id="cibles">
+        <h2><span class="n">2</span>Comprendre les cibles</h2>
+        <p>Inscape vise d’abord les PME de 20 à 50 personnes. Deux personas incarnent les deux niveaux de décision : Thierry, directeur RH, qui décide et tient le budget, et Émilie, manager, qui peut recommander l’outil en interne.</p>
+        <p>Leurs parcours utilisateurs ont fait ressortir quatre constats, qui ont directement guidé l’interface :</p>
+        <ol class="decisions">
+          <li><span><strong>Ils réagissent tard, puis veulent agir vite.</strong> Ils réalisent souvent trop tard que leur équipe va mal, sans savoir par où commencer. → Un bilan gratuit, en cinq minutes, accessible depuis toutes les pages.</span></li>
+          <li><span><strong>Ils craignent l’effet « flicage ».</strong> L’outil ne doit pas être perçu comme un contrôle imposé d’en haut. → Un ton chaleureux, des personnages illustrés, des réponses sans jugement.</span></li>
+          <li><span><strong>Ils manquent de temps.</strong> Ils attendent des actions simples, applicables tout de suite. → Un résultat qui nomme le problème, puis un plan d’action concret.</span></li>
+          <li><span><strong>Ils ont peur que la démarche s’essouffle.</strong> → Un espace pro pour suivre la progression, avec des objectifs mensuels et des rendez-vous réguliers.</span></li>
+        </ol>
+      </section>
+
+      <section class="step" id="site">
+        <h2><span class="n">3</span>Le site : convaincre sans jargon</h2>
+        <p>Le site s’adresse d’abord à Thierry : dirigeants et responsables RH. Il devait rendre concret un sujet souvent flou : une promesse claire, la méthode en quelques étapes, et des personnages illustrés pour donner un ton chaleureux.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/inscape/mockup-site.jpg" alt="Quatre pages du site Inscape : l’accueil, la page sur l’approche, les packs et la page d’aide." loading="lazy">
+          <figcaption>L’accueil, l’approche, les packs et l’aide.</figcaption>
+        </figure>
+        <ol class="decisions">
+          <li><span><strong>Trois packs selon la taille de l’entreprise</strong> (start-up, PME, ETI), avec un tableau qui montre ce que chacun comprend.</span></li>
+          <li><span><strong>Le même appel à l’action</strong> en bas de chaque page : « Alors ? Vous sautez le pas ? », qui mène directement au bilan.</span></li>
+          <li><span><strong>Une FAQ classée par thème</strong> (général, prix et paiement, bilan, équipe) pour lever les objections avant le premier contact.</span></li>
+        </ol>
+      </section>
+
+      <section class="step" id="bilan">
+        <h2><span class="n">4</span>Le bilan de santé</h2>
+        <p>Avant de payer quoi que ce soit, une entreprise peut faire un bilan gratuit en cinq minutes. Les questions sont regroupées en trois thèmes : la communication interne, la charge de travail, l’engagement et la motivation.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/inscape/mockup-bilan.jpg" alt="Trois écrans du bilan : la présentation avec ses trois promesses, une question sur la communication interne, et le résultat qui signale des soucis de communication." loading="lazy">
+          <figcaption>La présentation, une question, puis le résultat.</figcaption>
+        </figure>
+        <ol class="decisions">
+          <li><span><strong>Pas de bonne ou de mauvaise réponse.</strong> Les réponses sont nuancées (« Parfois », « Cela dépend des cas ») pour que personne ne se sente jugé.</span></li>
+          <li><span><strong>Une question à la fois</strong>, avec une progression visible par thème et un retour possible à la question précédente.</span></li>
+          <li><span><strong>Un résultat qui parle concrètement.</strong> Plutôt qu’un score, le bilan nomme le problème principal, l’explique en trois points et propose de le résoudre.</span></li>
+        </ol>
+      </section>
+
+      <section class="step" id="espace">
+        <h2><span class="n">5</span>L’espace pro</h2>
+        <p>Une fois client, l’entreprise suit son accompagnement dans un espace dédié. Le tableau de bord montre l’évolution de la motivation, de la ponctualité, de la participation et de la satisfaction, avec la liste des tâches du moment.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/inscape/mockup-backoffice.jpg" alt="Quatre écrans de l’espace pro : le tableau de bord, le plan d’action personnalisé, les objectifs et tâches, et la bibliothèque de ressources." loading="lazy">
+          <figcaption>Le tableau de bord, le plan d’action, les objectifs et les ressources.</figcaption>
+        </figure>
+        <p>Autour du tableau de bord, j’ai conçu le plan d’action personnalisé issu du diagnostic, les objectifs mensuels, un calendrier des rendez-vous, une bibliothèque d’articles et de vidéos, le forfait et la facturation, et les paramètres du compte.</p>
+      </section>
+
+      <section class="step" id="resultat">
+        <h2><span class="n">6</span>Résultat</h2>
+        <p>Le projet a abouti à un concept complet, de la stratégie de positionnement jusqu’à l’expérience digitale. Il s’est construit sur deux ans, en parallèle de nombreux autres projets du MBA : il a fallu revoir régulièrement notre organisation, reprendre certaines tâches et ajuster le planning. Il s’est conclu par une soutenance et plusieurs dossiers rendus.</p>
+        <div class="retenu">
+          <h3><span class="hl">Ce que j’en retiens</span></h3>
+          <p>Valider le problème avant de dessiner. Il nous a fallu deux pivots, puis un questionnaire, pour comprendre que les entreprises manquaient moins de séminaires que de suivi : c’est ce constat qui a donné sa place à l’espace pro. Et sur deux ans, en parallèle du MBA, j’ai appris à prioriser et à accepter que tout ne soit pas parfait.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <a class="next" id="projet-suivant" href="projet-arits.html">
+      <div class="art art-img" aria-hidden="true">
+        <img src="assets/arits/mockup-hero.jpg" alt="">
+      </div>
+      <div>
+        <h2>Concevoir en quatre jours l’app d’une lampe qui imite le soleil</h2>
+        <span class="read">Projet suivant <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="cc-text">
+    <h2>Un projet, une question&nbsp;?</h2>
+        <p>Disponible en CDI, CDD ou freelance, basée à Bordeaux (télétravail possible).</p>
+      </div>
+    <div class="contact-row">
+      <span class="email">
+        <a href="mailto:rousseau.laurena@gmail.com">rousseau.laurena@gmail.com</a>
+        <button class="copy" type="button" data-copy="rousseau.laurena@gmail.com">
+          <span class="when-idle"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copier</span>
+          <span class="when-done"><svg aria-hidden="true"><use href="#i-check"/></svg>Copié</span>
+        </button>
+        <span class="visually-hidden" data-copy-status aria-live="polite"></span>
+      </span>
+      <a class="pill-link" href="https://www.linkedin.com/in/laurena-rousseau/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a class="pill-link" href="assets/cv-laurena-rousseau.pdf" download>CV (PDF) <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+    </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Laurena Rousseau · <a href="mentions-legales.html">Mentions légales</a></span>
+      <span>Bordeaux · il est <span class="mono" data-clock>14:32</span> ici</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

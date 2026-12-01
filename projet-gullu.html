@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rendre plus humaine une app qui relie les voyageurs — Laurena Rousseau</title>
+  <meta name="description" content="Étude de cas Gullu : audit, questionnaire, nouvelle direction artistique en binôme et maquette de la V2 d’une app qui relie les voyageurs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <script>try{var p=new URLSearchParams(location.search).get("palette");if(p===null)p=localStorage.getItem("palette");if(p===null)p="pierre";if(p)document.documentElement.dataset.theme=p;var m=new URLSearchParams(location.search).get("mode");if(m===null)m=localStorage.getItem("mode");if(m==="dark")document.documentElement.dataset.mode="dark";var g=new URLSearchParams(location.search).get("bg");if(g===null)g=localStorage.getItem("bg");if(g===null)g="g";if(g)document.documentElement.dataset.bg=g;if(localStorage.getItem("motion")==="off")document.documentElement.classList.add("no-motion");addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("from-nav")});}catch(e){}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=3">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=20261202f">
+  <script src="assets/app.js?v=20261202f" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></g></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g></symbol>
+</svg>
+
+<a class="skip" href="#etapes">Aller au processus</a>
+
+<a class="me" href="index.html" aria-label="Laurena Rousseau, accueil"><img src="assets/photo/avatar.webp" alt="" width="160" height="160"></a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="index.html">Laurena Rousseau</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="index.html#projets" aria-current="page">Projets</a>
+  <a href="a-propos.html">À propos</a>
+  <a class="cta" href="#contact">Contact <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+</nav>
+<div class="prefs-bar" role="group" aria-label="Préférences d’affichage">
+<button type="button" class="motion-toggle" aria-pressed="false" aria-label="Couper les animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button type="button" class="mode-toggle" aria-label="Passer en mode sombre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+</div>
+
+<main>
+  <header class="case-head wrap">
+    <a class="back" href="index.html#projets"><svg aria-hidden="true"><use href="#i-left"/></svg>Tous les projets</a>
+    <h1>Rendre plus humaine une app qui relie les voyageurs</h1>
+    <p class="lede">Gullu permet de garder le lien avec les personnes rencontrées en voyage. Son interface « start-up tech » ne disait rien de cette chaleur, et son fondateur tenait à son identité. J’ai mené la recherche, co-construit une nouvelle direction artistique avec Marie Massini, puis conçu les plus de 100 écrans de la V2.</p>
+
+    <dl class="facts">
+      <div><dt>Mon rôle</dt><dd>Recherche UX, maquette V2, DA en binôme</dd></div>
+      <div><dt>Durée</dt><dd>Mars – août 2025</dd></div>
+      <div><dt>Équipe</dt><dd>En duo avec Marie Massini</dd></div>
+      <div><dt>Client</dt><dd>Gullu, démarché en autonomie</dd></div>
+      <div><dt>Statut</dt><dd>En développement</dd></div>
+    </dl>
+
+    <div class="case-visual">
+      <div class="art art-img">
+        <img src="assets/gullu/mockup-hero.jpg" alt="Cinq écrans de la V2 de Gullu : liste d’amis, profil avec ses selfies, accueil « Travel feels better when it’s shared », carte des amis, notifications.">
+      </div>
+    </div>
+
+    <section class="brief" aria-label="En bref">
+      <div>
+        <h2>Le problème</h2>
+        <p>Une app pensée pour la rencontre réelle, mais une interface froide, des parcours qui bloquaient, et un fondateur très attaché à son identité d’origine.</p>
+      </div>
+      <div>
+        <h2>Ce que j’ai fait</h2>
+        <p>Un audit et un questionnaire de 30 réponses, une nouvelle direction artistique en binôme, puis la maquette complète de la V2.</p>
+      </div>
+      <div>
+        <h2>Le résultat</h2>
+        <div class="delta">
+          <div><span>Écrans conçus</span><span class="mono">+100</span></div>
+          <div><span>Pistes de DA</span><span class="mono">2 → 1 validée</span></div>
+          <div><span>Statut</span><span class="mono">en développement</span></div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <div class="case-body wrap" id="etapes">
+    <nav class="toc" aria-label="Étapes du projet" data-toc>
+      <div class="list">
+      <span class="indicator" aria-hidden="true"></span>
+      <ol>
+        <li><a href="#comprendre"><span class="n">1</span>Comprendre</a></li>
+        <li><a href="#identite"><span class="n">2</span>Faire évoluer l’identité</a></li>
+        <li><a href="#v2"><span class="n">3</span>Concevoir la V2</a></li>
+        <li><a href="#resultat"><span class="n">4</span>Résultat</a></li>
+      </ol>
+      </div>
+    </nav>
+
+    <div class="steps">
+      <section class="step" id="comprendre">
+        <h2><span class="n">1</span>Comprendre</h2>
+        <p>Gullu est un réseau social pour voyageurs, digital nomads et freelances, sans fil d’actualité ni algorithme. Son idée forte : on ne peut ajouter un ami qu’après l’avoir rencontré, en prenant un selfie avec lui. Une carte montre ensuite où sont ses amis dans le monde.</p>
+        <p>Ce projet est né d’un workshop de MBA : avec Marie, nous devions trouver notre propre client et travailler avec lui en autonomie. Guillaume, le fondateur de Gullu, voulait une V2 de l’app et une nouvelle charte.</p>
+
+        <h3 class="sub">Un audit de l’app existante</h3>
+        <p>J’ai testé l’application sur iPhone en me mettant à la place d’une nouvelle utilisatrice, sans scénario imposé, parcours par parcours. Les problèmes les plus graves touchaient justement les deux gestes au cœur de Gullu : s’inscrire et ajouter un ami. Je les reprends plus bas, chacun face à la réponse apportée par la V2.</p>
+
+        <h3 class="sub">Un questionnaire, 30 réponses</h3>
+        <p>J’ai interrogé deux publics : les utilisateurs actuels de Gullu, et des personnes qui la découvraient. La plupart ont entre 25 et 34 ans, vivent en semi-nomades avec une base fixe, et sont souvent indépendants. Ils voyagent plusieurs fois par an et utilisent très peu d’apps de voyage.</p>
+        <ol class="decisions">
+          <li><span><strong>Ils veulent rencontrer, mais sans pression.</strong> Leur énergie sociale varie : l’app doit rendre la rencontre facile, pas obligatoire.</span></li>
+          <li><span><strong>Ils gardent rarement le lien après un voyage</strong>, et passent par Instagram ou WhatsApp quand ils le font.</span></li>
+          <li><span><strong>Ils se reconnaissent dans des valeurs</strong> (liberté, curiosité, recherche de sens) plus que dans une simple proximité géographique.</span></li>
+        </ol>
+        <div class="retenu">
+          <h3><span class="hl">Le cap</span></h3>
+          <p>Gullu ne devait pas être une app utilitaire de plus, mais une expérience mémorable, presque ludique, qui valorise la rencontre sans forcer le lien. L’interface devait porter cette chaleur.</p>
+        </div>
+      </section>
+
+      <section class="step" id="identite">
+        <h2><span class="n">2</span>Faire évoluer l’identité</h2>
+        <p>L’identité d’origine renvoyait à une start-up tech : un duo bleu-violet froid, un logo chargé de dégradés, des typographies sans caractère. Rien n’évoquait le voyage ni la rencontre.</p>
+        <p>Cette partie, Marie Massini et moi l’avons menée en duo, comme tout notre master, chacune avec ses propres pistes. Je montre ici les miennes : <strong>Nature &amp; exploration</strong>, plus organique, et <strong>Urbain &amp; connecté</strong>, tournée vers la communauté et la carte.</p>
+        <figure class="boards framed" data-reveal>
+          <img src="assets/gullu/moodboard-nature.webp" alt="Moodboard Nature et exploration : randonnée, sac à dos, illustrations ludiques, palette verte, orange, jaune et rose." loading="lazy">
+          <img src="assets/gullu/moodboard-urbain.webp" alt="Moodboard Urbain et connecté : typographies sans serif, écrans d’applications de voyage, illustrations au trait, palette verte, violette et orange." loading="lazy">
+          <figcaption>Mes deux moodboards : <strong>Nature &amp; exploration</strong>, puis <strong>Urbain &amp; connecté</strong>.</figcaption>
+        </figure>
+
+        <h3 class="sub">Quand le client ne se projette pas</h3>
+        <p>À la présentation, Guillaume a freiné. Il tenait à sa palette d’origine et n’arrivait pas à se projeter à partir de moodboards. Seule l’idée d’une mascotte tirée du « U » souriant de son logo l’a tout de suite convaincu.</p>
+        <p>Plutôt que de défendre nos pistes, nous avons changé de méthode :</p>
+        <ol class="decisions">
+          <li><span><strong>Deux propositions au lieu d’une.</strong> L’une fidèle à la palette bleu-violet, modernisée par la typographie ; l’autre enrichie de couleurs chaudes pour porter la rencontre et le voyage.</span></li>
+          <li><span><strong>Des écrans plutôt que des intentions.</strong> Chaque piste était montrée directement dans l’application, en situation.</span></li>
+          <li><span><strong>Un document avant/après</strong>, où chaque changement était justifié, pour qu’il voie ce qu’il gardait autant que ce qui évoluait.</span></li>
+        </ol>
+        <figure class="boards" data-reveal>
+          <img src="assets/gullu/pistes-da.webp" alt="Les pistes de direction artistique mises en situation sur des écrans d’accueil de l’application." loading="lazy">
+          <figcaption>Deux variantes de l’accueil, montrées en situation pour aider Guillaume à se projeter.</figcaption>
+        </figure>
+        <p>Ces deux propositions, nous les avons construites ensemble. Guillaume a validé la piste enrichie : le logo et la teinte principale sont conservés, une palette secondaire apporte la chaleur, et la mascotte « U » se décline en smileys. Marie a mis en page la charte finale.</p>
+        <div class="brandsheet" data-reveal>
+          <div class="bs-row">
+            <figure class="bs-card"><img src="assets/gullu/charte/logo.webp" alt="Le logo Gullu, lettres arrondies en dégradé de bleu et violet." loading="lazy"><figcaption>Logo</figcaption></figure>
+            <figure class="bs-card"><img src="assets/gullu/charte/icone.webp" alt="L’icône de l’app : le U souriant, en deux versions dégradées." loading="lazy"><figcaption>Icône</figcaption></figure>
+            <figure class="bs-card"><img src="assets/gullu/charte/declinaisons.webp" alt="Le U souriant décliné dans six couleurs de la palette." loading="lazy"><figcaption>Déclinaisons de la mascotte</figcaption></figure>
+          </div>
+          <div class="bs-palettes">
+            <div>
+              <p class="bs-label">Palette principale</p>
+              <ul class="bs-swatches main">
+                <li style="--c:#090949" class="dark"><span class="name">Bleu Profond</span><span class="word">Confiance, stabilité</span><span class="hex mono">#090949</span></li>
+                <li style="--c:#6467FF" class="dark"><span class="name">Violet Horizon</span><span class="word">Imagination, liberté</span><span class="hex mono">#6467FF</span></li>
+                <li style="--c:#6EC7F1"><span class="name">Bleu Aventure</span><span class="word">Fraîcheur, fluidité</span><span class="hex mono">#6EC7F1</span></li>
+              </ul>
+            </div>
+            <div>
+              <p class="bs-label">Palette secondaire</p>
+              <ul class="bs-swatches">
+                <li style="--c:#FBB5FB"><span class="name">Rose Rencontre</span><span class="word">Lien émotionnel</span><span class="hex mono">#FBB5FB</span></li>
+                <li style="--c:#FBB600"><span class="name">Jaune Soleil</span><span class="word">Énergie, spontanéité</span><span class="hex mono">#FBB600</span></li>
+                <li style="--c:#E56C0F" class="dark"><span class="name">Orange</span><span class="word">Chaleur humaine</span><span class="hex mono">#E56C0F</span></li>
+                <li style="--c:#025831" class="dark"><span class="name">Vert Racine</span><span class="word">Nature, tourisme durable</span><span class="hex mono">#025831</span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="bs-row">
+            <figure class="bs-card night"><img src="assets/gullu/charte/typo-superpop.webp" alt="Spécimen de la police Superpop, utilisée pour les titres." loading="lazy"><figcaption>Superpop, pour les titres</figcaption></figure>
+            <figure class="bs-card night"><img src="assets/gullu/charte/typo-unageo.webp" alt="Spécimen de la police Unageo, en gras pour les sous-titres et en régulier pour les textes." loading="lazy"><figcaption>Unageo, pour les textes</figcaption></figure>
+            <figure class="bs-card"><img src="assets/gullu/charte/typo-pairing.webp" alt="Exemple d’association : un titre en Superpop au-dessus d’un paragraphe en Unageo." loading="lazy"><figcaption>Les deux ensemble</figcaption></figure>
+          </div>
+        </div>
+        <p class="bs-credit">La charte finale, conçue en binôme et mise en page par Marie Massini.</p>
+        <div class="retenu">
+          <h3><span class="hl">La leçon</span></h3>
+          <p>Un client ne valide pas une intention, il valide ce qu’il peut voir. Montrer la piste dans son propre produit, à côté de ce qu’il connaît déjà, a fait plus que tous nos arguments.</p>
+        </div>
+      </section>
+
+      <section class="step" id="v2">
+        <h2><span class="n">3</span>Concevoir la V2</h2>
+        <p>Guillaume avait une feuille de route claire pour la V2 : profils partenaires, badges et options premium sur les profils, carte filtrable, fonction « Echo » pour joindre ses amis proches. J’ai conçu l’ensemble de l’interface, des wireframes à la maquette finale, en commençant par les parcours au cœur de l’app.</p>
+
+        <h3 class="sub">Ce que l’audit a révélé, ce que la V2 change</h3>
+        <p>Chaque problème relevé dans l’audit a sa réponse dans la maquette.</p>
+        <ol class="fixes" data-reveal>
+          <li>
+            <div class="was"><span class="res ko">Inscription · bloquant</span><p>Des erreurs vagues (« Enter a valid email ») qui n’aidaient pas à corriger.</p></div>
+            <div class="now"><p class="tag">V2</p><p>Un champ par écran, et une aide précise au moment de la saisie : « Don’t forget the @. », règles du mot de passe cochées en direct.</p></div>
+            <div class="shots"><img src="assets/gullu/ecrans/signup-email-error.jpg" alt="Écran de saisie de l’e-mail avec le message Don’t forget the @." loading="lazy"><img src="assets/gullu/ecrans/signup-password-check.jpg" alt="Écran du mot de passe avec les quatre règles cochées au fur et à mesure." loading="lazy"></div>
+          </li>
+          <li>
+            <div class="was"><span class="res aide">Inscription · gênant</span><p>Aucun lien vers les conditions d’utilisation avant de s’inscrire.</p></div>
+            <div class="now"><p class="tag">V2</p><p>Les conditions et la politique de confidentialité sont rappelées au moment de valider.</p></div>
+            <div class="shots"><img src="assets/gullu/ecrans/signup-get-in.jpg" alt="Dernier écran de l’inscription, avec la mention des conditions d’utilisation et de la politique de confidentialité." loading="lazy"></div>
+          </li>
+          <li>
+            <div class="was"><span class="res ko">Ajout par selfie · bloquant</span><p>L’erreur de doublon n’apparaissait qu’après avoir tout rempli : il fallait abandonner.</p></div>
+            <div class="now"><p class="tag">V2</p><p>L’alerte arrive dès qu’on nomme un ami déjà ajouté, avant la description et le lieu.</p></div>
+            <div class="shots"><img src="assets/gullu/ecrans/add-friend-already.jpg" alt="Écran qui signale qu’on a déjà un selfie avec cet ami et propose de le remplacer." loading="lazy"></div>
+          </li>
+          <li>
+            <div class="was"><span class="res ko">Ajout par selfie · bloquant</span><p>Rien n’indiquait qu’une demande d’ami avait été reçue ou acceptée.</p></div>
+            <div class="now"><p class="tag">V2</p><p>Les demandes d’amis et leurs réponses arrivent dans les notifications, classées par jour.</p></div>
+            <div class="shots"><img src="assets/gullu/ecrans/notifications.jpg" alt="Écran des notifications, avec une demande d’ami à valider." loading="lazy"></div>
+          </li>
+          <li>
+            <div class="was"><span class="res aide">Carte · gênant</span><p>Le mode de localisation ne ressemblait pas à un bouton.</p></div>
+            <div class="now"><p class="tag">V2</p><p>Un panneau dédié, avec trois choix explicites : automatique, manuel ou désactivé.</p></div>
+            <div class="shots"><img src="assets/gullu/ecrans/map-location-mode.jpg" alt="Panneau Location mode avec trois options et un bouton Apply mode." loading="lazy"></div>
+          </li>
+          <li>
+            <div class="was"><span class="res aide">Global · gênant</span><p>Impossible de changer la langue de l’application.</p></div>
+            <div class="now"><p class="tag">V2</p><p>La langue se règle dans les paramètres généraux.</p></div>
+            <div class="shots"><img src="assets/gullu/ecrans/settings-general.jpg" alt="Paramètres généraux avec le choix de la langue de l’application." loading="lazy"></div>
+          </li>
+        </ol>
+
+        <h3 class="sub">Ce que le questionnaire a changé</h3>
+        <div class="insights" data-reveal>
+          <figure>
+            <img src="assets/gullu/ecrans/add-friend-share.jpg" alt="Écran qui propose de partager le selfie sur son profil ou de le garder privé." loading="lazy">
+            <figcaption><strong>« Rencontrer, mais sans pression. »</strong> Après un selfie, chacun choisit de le partager sur son profil ou de le garder privé.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/gullu/ecrans/profile-full.jpg" alt="Profil avec les pays visités, les communautés et les badges." loading="lazy">
+            <figcaption><strong>« Des affinités plutôt que la proximité. »</strong> Le profil met en avant les pays visités et les communautés (étudiant, artiste…), pas seulement la position.</figcaption>
+          </figure>
+        </div>
+
+        <h3 class="sub">Expliquer l’idée dès l’arrivée</h3>
+        <p>Ajouter un ami par selfie est l’idée la plus originale de Gullu, mais aussi la moins évidente. Un onboarding en trois écrans la présente avant tout le reste, avec la mascotte pour donner le ton.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/gullu/mockup-onboarding.jpg" alt="Les trois écrans de l’onboarding : ajouter un ami avec un selfie, discuter, savoir quand ses amis sont proches." loading="lazy">
+          <figcaption>L’onboarding : le selfie, les échanges, puis la carte des amis.</figcaption>
+        </figure>
+
+        <h3 class="sub">Ajouter un ami, étape par étape</h3>
+        <p>C’est le geste central de Gullu. Chaque écran ne demande qu’une chose : prendre le selfie, nommer les amis présents, choisir de le partager ou non. Et quand la photo est prise chez un partenaire, une récompense se débloque.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/gullu/mockup-selfie.jpg" alt="Le parcours d’ajout d’un ami en cinq écrans : choisir l’appareil photo, prendre le selfie, nommer ses amis, partager ou garder privé, récompense débloquée." loading="lazy">
+          <figcaption>Le parcours d’ajout d’un ami : la photo, les amis à nommer, le partage, puis la récompense d’un partenaire.</figcaption>
+        </figure>
+
+        <h3 class="sub">Les parcours clés, avant et après</h3>
+        <p>Là où la V1 concentrait tout sur une page, la V2 avance étape par étape, sur un ton plus conversationnel. La mascotte accompagne les formulaires pour rendre ludiques des étapes répétitives.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/gullu/avant-apres-selfie-v2.jpg" alt="Avant et après de l’ajout d’un ami : à gauche le selfie et la liste d’amis de la V1, à droite l’étape pour nommer ses amis et la nouvelle liste de la V2." loading="lazy">
+          <figcaption>L’ajout d’un ami et la liste d’amis : V1 à gauche, V2 à droite.</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img class="shot" src="assets/gullu/avant-apres-carte-v2.jpg" alt="Avant et après de l’arrivée dans l’app et de la carte : à gauche l’onboarding et la carte de la V1, à droite ceux de la V2." loading="lazy">
+          <figcaption>La carte et l’arrivée dans l’app : V1 à gauche, V2 à droite.</figcaption>
+        </figure>
+        <ol class="decisions">
+          <li><span><strong>Une étape par écran.</strong> Chaque écran ne demande qu’une chose, pour que l’utilisateur sache toujours où il en est.</span></li>
+          <li><span><strong>La charte au service de l’interface.</strong> Composants revus pour les contrastes, la taille des zones de clic et la lisibilité des textes.</span></li>
+          <li><span><strong>Prioriser.</strong> Le chat et les paramètres ont été volontairement reportés, pour concentrer l’effort sur ce qui fait la singularité de Gullu.</span></li>
+        </ol>
+      </section>
+
+      <section class="step" id="resultat">
+        <h2><span class="n">4</span>Résultat et suite</h2>
+        <p>J’ai livré plus de 100 écrans pour la V2, après avoir fait tester la maquette à des camarades de master. Guillaume a été très enthousiaste : il ne s’attendait pas à un résultat aussi abouti, et ses proches ont été tout aussi conquis.</p>
+        <p>L’application est aujourd’hui en cours de développement : Guillaume la construit avec une petite équipe de stagiaires, il n’y a donc pas encore de retours d’utilisateurs à mesurer.</p>
+        <p><a class="link-arrow" href="https://www.figma.com/proto/JNcHz5LjxKKekjs1INKdpI/Gullu---Maquettes?node-id=2174-7599&amp;p=f&amp;viewport=1%2C54%2C0.04&amp;t=li6g7HwquFpb94AN-1&amp;scaling=min-zoom&amp;content-scaling=fixed&amp;starting-point-node-id=2174%3A7599&amp;page-id=2022%3A2410" target="_blank" rel="noopener">Voir le prototype Figma de la V2 <svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
+        <div class="retenu">
+          <h3><span class="hl">Ce que j’en retiens</span></h3>
+          <p>Une refonte, c’est d’abord comprendre ce qui fait l’identité d’une marque, pour la préserver dans chaque décision : rendre Gullu plus lisible et plus engageante, sans perdre l’esprit de rencontre qui fait sa valeur.</p>
+          <p><strong>Ce que je referais autrement :</strong> au début, j’ai dit assez frontalement à Guillaume que son identité ne fonctionnait plus. Aujourd’hui, je serais plus diplomate : partir de ce qu’il aimait et vérifier avec lui ce qui ne marchait pas, avant de proposer autre chose. La version finale, qui garde une bonne part de son identité d’origine, montre qu’il n’était pas nécessaire de tout remettre en cause.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <a class="next" id="projet-suivant" href="projet-charge-in.html">
+      <div class="art art-img" aria-hidden="true">
+        <img src="assets/charge-in/cover.jpg" alt="">
+      </div>
+      <div>
+        <h2>Concevoir tout le parcours d’achat d’une borne de recharge, du site à l’espace client</h2>
+        <span class="read">Projet suivant <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="cc-text">
+    <h2>Un projet, une question&nbsp;?</h2>
+        <p>Disponible en CDI, CDD ou freelance, basée à Bordeaux (télétravail possible).</p>
+      </div>
+    <div class="contact-row">
+      <span class="email">
+        <a href="mailto:rousseau.laurena@gmail.com">rousseau.laurena@gmail.com</a>
+        <button class="copy" type="button" data-copy="rousseau.laurena@gmail.com">
+          <span class="when-idle"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copier</span>
+          <span class="when-done"><svg aria-hidden="true"><use href="#i-check"/></svg>Copié</span>
+        </button>
+        <span class="visually-hidden" data-copy-status aria-live="polite"></span>
+      </span>
+      <a class="pill-link" href="https://www.linkedin.com/in/laurena-rousseau/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a class="pill-link" href="assets/cv-laurena-rousseau.pdf" download>CV (PDF) <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+    </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Laurena Rousseau · <a href="mentions-legales.html">Mentions légales</a></span>
+      <span>Bordeaux · il est <span class="mono" data-clock>14:32</span> ici</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

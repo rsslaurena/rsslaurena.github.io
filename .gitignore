@@ -1,0 +1,6 @@
+# Serveur local de développement (inutile en ligne)
+serve.js
+# Fichiers système
+Thumbs.db
+desktop.ini
+.DS_Store

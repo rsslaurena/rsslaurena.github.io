@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transformer le Jardin Public en terrain de jeu — Laurena Rousseau</title>
+  <meta name="description" content="Étude de cas L’œil de la nuit : un escape game phygital dans le Jardin Public de Bordeaux, de l’univers narratif au prototype de l’application.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <script>try{var p=new URLSearchParams(location.search).get("palette");if(p===null)p=localStorage.getItem("palette");if(p===null)p="pierre";if(p)document.documentElement.dataset.theme=p;var m=new URLSearchParams(location.search).get("mode");if(m===null)m=localStorage.getItem("mode");if(m==="dark")document.documentElement.dataset.mode="dark";var g=new URLSearchParams(location.search).get("bg");if(g===null)g=localStorage.getItem("bg");if(g===null)g="g";if(g)document.documentElement.dataset.bg=g;if(localStorage.getItem("motion")==="off")document.documentElement.classList.add("no-motion");addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("from-nav")});}catch(e){}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=3">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=20261202f">
+  <script src="assets/app.js?v=20261202f" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></g></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g></symbol>
+</svg>
+
+<a class="skip" href="#etapes">Aller au processus</a>
+
+<a class="me" href="index.html" aria-label="Laurena Rousseau, accueil"><img src="assets/photo/avatar.webp" alt="" width="160" height="160"></a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="index.html">Laurena Rousseau</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="index.html#projets" aria-current="page">Projets</a>
+  <a href="a-propos.html">À propos</a>
+  <a class="cta" href="#contact">Contact <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+</nav>
+<div class="prefs-bar" role="group" aria-label="Préférences d’affichage">
+<button type="button" class="motion-toggle" aria-pressed="false" aria-label="Couper les animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button type="button" class="mode-toggle" aria-label="Passer en mode sombre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+</div>
+
+<main>
+  <header class="case-head wrap">
+    <a class="back" href="index.html#projets"><svg aria-hidden="true"><use href="#i-left"/></svg>Tous les projets</a>
+    <h1>Transformer le Jardin Public en terrain de jeu</h1>
+    <p class="lede">L’œil de la nuit est un escape game phygital imaginé pour faire redécouvrir le Jardin Public de Bordeaux en hiver. Le joueur parcourt le parc avec son téléphone, guidé par un esprit vaudou, jusqu’à un choix final qui change la fin de l’histoire. J’ai participé à la conception du scénario avec l’équipe, puis dirigé la création de toutes les maquettes de l’application.</p>
+
+    <dl class="facts">
+      <div><dt>Mon rôle</dt><dd>UX/UI de l’application, scénario, univers</dd></div>
+      <div><dt>Année</dt><dd>2025</dd></div>
+      <div><dt>Équipe</dt><dd>Six personnes, MBA direction artistique digitale</dd></div>
+      <div><dt>Commanditaire</dt><dd>Ville de Bordeaux, commande fictive</dd></div>
+      <div><dt>Livrables</dt><dd>Prototype Figma, carte, DA, dossier</dd></div>
+    </dl>
+
+    <div class="case-visual">
+      <div class="art art-img">
+        <img src="assets/oeil/mockup-hero.jpg" alt="Cinq écrans de l’application : l’étape 1 L’Épave, Mama Loa, l’accueil L’œil de la nuit, le bateau en réalité augmentée et le choix final.">
+      </div>
+    </div>
+
+    <section class="brief" aria-label="En bref">
+      <div>
+        <h2>Le problème</h2>
+        <p>Entre novembre et mars, le Jardin Public se vide. La mairie voulait une expérience culturelle plus vivante qu’une simple promenade, capable d’attirer de nouveaux publics.</p>
+      </div>
+      <div>
+        <h2>Ce que j’ai fait</h2>
+        <p>La conception du scénario au sein du pôle narration, le parcours dans le parc, toute la maquette de l’application et une part du marketing narratif.</p>
+      </div>
+      <div>
+        <h2>Le résultat</h2>
+        <div class="delta">
+          <div><span>Étapes dans le parc</span><span class="mono">5</span></div>
+          <div><span>Fins possibles</span><span class="mono">2</span></div>
+          <div><span>Livré</span><span class="mono">prototype Figma</span></div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <div class="case-body wrap" id="etapes">
+    <nav class="toc" aria-label="Étapes du projet" data-toc>
+      <div class="list">
+      <span class="indicator" aria-hidden="true"></span>
+      <ol>
+        <li><a href="#comprendre"><span class="n">1</span>Comprendre</a></li>
+        <li><a href="#univers"><span class="n">2</span>Construire l’univers</a></li>
+        <li><a href="#parcours"><span class="n">3</span>Dessiner le parcours</a></li>
+        <li><a href="#app"><span class="n">4</span>Concevoir l’application</a></li>
+        <li><a href="#resultat"><span class="n">5</span>Résultat</a></li>
+      </ol>
+      </div>
+    </nav>
+
+    <div class="steps">
+      <section class="step" id="comprendre">
+        <h2><span class="n">1</span>Comprendre</h2>
+        <p>Dans le cadre de notre formation, la mairie de Bordeaux nous a confié une commande fictive : imaginer un escape game qui mêle le parc réel et le numérique, pour redynamiser le Jardin Public en période creuse et le faire découvrir autrement.</p>
+        <p>Le jeu devait parler à plusieurs publics à la fois :</p>
+        <ol class="decisions">
+          <li><span><strong>Les familles, avec des enfants dès 10 ans.</strong> La cible de cœur : des énigmes et une carte au trésor pour les enfants, un récit qui tient les parents.</span></li>
+          <li><span><strong>Les 15–30 ans</strong>, habitués aux jeux vidéo et aux escape games, sensibles à l’ambiance et au choix moral final.</span></li>
+          <li><span><strong>Les touristes et les Bordelais</strong>, pour voir autrement un lieu qu’ils traversent souvent sans s’y arrêter.</span></li>
+        </ol>
+        <div class="retenu">
+          <h3><span class="hl">La difficulté</span></h3>
+          <p>Faire tenir ensemble l’interface, les illustrations, les personnages, le son, les animations et le parcours physique : chaque spécialité de l’équipe devait servir le même récit.</p>
+        </div>
+      </section>
+
+      <section class="step" id="univers">
+        <h2><span class="n">2</span>Construire l’univers</h2>
+        <p>Au sein du pôle narration, j’ai participé à toute la conception du scénario, du choix d’un pirate comme figure centrale à l’histoire qui se construit autour de lui. Nous avons ancré l’histoire entre réalité et légende, en mêlant trois inspirations : la piraterie, la magie vaudou et Jean Laffite, pirate franco-américain du XIX<sup>e</sup> siècle qui aurait navigué entre la Louisiane et Bordeaux. Sa présence dans le parc devient ainsi crédible.</p>
+        <p>Le joueur est guidé par Tikal, une tête vaudou envoyée par les Sorcières des Côtières. Il doit retrouver l’Œil de la nuit, un artefact caché par Laffite, puis choisir : ramener le pirate et réveiller la malédiction, ou rendre l’artefact aux sorcières pour protéger le vivant.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/oeil/personnages.jpg" alt="Illustrations de l’univers : Mama Loa, cheffe des sorcières, la tête vaudou Tikal et la carte illustrée du parc." loading="lazy">
+          <figcaption>Mama Loa, Tikal et la carte du parc, dans la direction artistique de l’équipe.</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img class="shot" src="assets/oeil/fiches-personnages.jpg" alt="Fiches personnages de Jean Laffite et de Mama Loa : apparence, personnalité et rôle dans l’histoire." loading="lazy">
+          <figcaption>Les fiches personnages, pour que chaque membre de l’équipe écrive et dessine les mêmes héros.</figcaption>
+        </figure>
+      </section>
+
+      <section class="step" id="parcours">
+        <h2><span class="n">3</span>Dessiner le parcours</h2>
+        <p>Chaque étape du jeu correspond à un lieu réel et facile à repérer : l’entrée du jardin, l’aire de jeux en forme de bateau, l’entrée du jardin botanique, un arbre remarquable et la forêt de bambous. Le parcours forme une boucle, pour ne pas faire traverser le parc inutilement.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/oeil/carte-parcours.jpg" alt="Le plan réel du Jardin Public à côté de sa version illustrée dans le jeu." loading="lazy">
+          <figcaption>Le plan réel du Jardin Public et sa version illustrée dans le jeu.</figcaption>
+        </figure>
+        <p>La carte du jeu se dévoile par morceaux : chaque épreuve réussie débloque un nouveau fragment. Le joueur voit ainsi où il en est et où aller ensuite, sans quitter l’histoire.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/oeil/carte-deblocage.jpg" alt="Quatre états de la carte illustrée, de plus en plus complète au fil des épreuves." loading="lazy">
+          <figcaption>La carte après chaque épreuve : introduction, stèle, arrivée chez les sorcières, épreuve des sorcières.</figcaption>
+        </figure>
+      </section>
+
+      <section class="step" id="app">
+        <h2><span class="n">4</span>Concevoir l’application</h2>
+        <p>J’ai réalisé l’ensemble des maquettes de l’application, jusqu’au prototype Figma qui simule tout le parcours. Chaque choix graphique et interactif devait accompagner la progression du joueur et faire monter la tension.</p>
+        <ol class="decisions">
+          <li><span><strong>Une navigation toujours à portée de main.</strong> La carte, les indices, les fragments trouvés et le profil restent accessibles à chaque étape.</span></li>
+          <li><span><strong>On avance en jouant.</strong> Chaque étape se débloque en résolvant une énigme ou en scannant un QR code dans le parc, avec un son ou une animation à chaque réussite.</span></li>
+          <li><span><strong>Un guide plutôt qu’un tutoriel.</strong> Tikal explique les gestes, raconte l’histoire et commente les choix du joueur.</span></li>
+        </ol>
+        <figure data-reveal>
+          <img class="shot" src="assets/oeil/mockup-etape.jpg" alt="Cinq écrans : Tikal qui guide le joueur, l’annonce de l’étape 1 L’Épave, le bateau en réalité augmentée dans le parc, l’énigme de la stèle et la bonne réponse." loading="lazy">
+          <figcaption>Une étape complète : Tikal guide, l’étape s’annonce, le bateau apparaît dans le parc, puis l’énigme et sa réponse.</figcaption>
+        </figure>
+        <figure data-reveal>
+          <img class="shot" src="assets/oeil/mockup-enigme.jpg" alt="Quatre écrans : Jean Laffite qui parle, l’énigme du symbole à dessiner, le symbole validé, et la carte avec la distance jusqu’au prochain objectif." loading="lazy">
+          <figcaption>Un personnage, une énigme à dessiner, sa validation, puis la carte qui indique le prochain objectif.</figcaption>
+        </figure>
+        <h3 class="sub">Un choix qui change la fin</h3>
+        <p>Au bout du parcours, le coffre de Jean Laffite apparaît et le joueur choisit son camp. Les deux fins mènent à une récompense réelle : une réduction dans l’un des musées partenaires, à deux pas du parc, pour prolonger la visite.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/oeil/mockup-fin.jpg" alt="Quatre écrans de fin : le trésor de Jean Laffite, le choix entre Jean Laffite et Mama Loa, la fin côté sorcières, et l’invitation à la prochaine aventure." loading="lazy">
+          <figcaption>Le trésor, le choix final, la fin côté sorcières, puis l’invitation à la prochaine aventure.</figcaption>
+        </figure>
+      </section>
+
+      <section class="step" id="resultat">
+        <h2><span class="n">5</span>Résultat</h2>
+        <p>Nous avons testé le parcours dans le parc, puis livré un prototype Figma complet, la carte du parcours, la direction artistique et un dossier qui justifie chaque choix graphique, technique et narratif.</p>
+        <p><a class="link-arrow" href="https://www.figma.com/proto/2Ohmz7Yys56WfpeSQl11m0/L-oeil-de-la-nuit-%7C-Projet?node-id=2097-471&amp;viewport=269%2C-100%2C0.07&amp;t=6Rw2FBIhdEGwXRNM-1&amp;scaling=scale-down&amp;content-scaling=fixed&amp;starting-point-node-id=2097%3A471&amp;page-id=2055%3A2" target="_blank" rel="noopener">Voir le prototype Figma de L’œil de la nuit <svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
+        <div class="retenu">
+          <h3><span class="hl">Ce que j’en retiens</span></h3>
+          <p>Au-delà des interfaces, ce projet m’a appris à penser une expérience dans son ensemble : les émotions, la narration, et la manière dont chaque interaction fait avancer le récit. Quand plusieurs expertises se rencontrent, le rôle du designer est aussi de créer du lien entre elles.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <a class="next" id="projet-suivant" href="projet-inscape.html">
+      <div class="art art-img" aria-hidden="true">
+        <img src="assets/inscape/cover.jpg" alt="">
+      </div>
+      <div>
+        <h2>Concevoir l’outil d’une start-up du bien-être au travail</h2>
+        <span class="read">Projet suivant <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="cc-text">
+    <h2>Un projet, une question&nbsp;?</h2>
+        <p>Disponible en CDI, CDD ou freelance, basée à Bordeaux (télétravail possible).</p>
+      </div>
+    <div class="contact-row">
+      <span class="email">
+        <a href="mailto:rousseau.laurena@gmail.com">rousseau.laurena@gmail.com</a>
+        <button class="copy" type="button" data-copy="rousseau.laurena@gmail.com">
+          <span class="when-idle"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copier</span>
+          <span class="when-done"><svg aria-hidden="true"><use href="#i-check"/></svg>Copié</span>
+        </button>
+        <span class="visually-hidden" data-copy-status aria-live="polite"></span>
+      </span>
+      <a class="pill-link" href="https://www.linkedin.com/in/laurena-rousseau/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a class="pill-link" href="assets/cv-laurena-rousseau.pdf" download>CV (PDF) <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+    </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Laurena Rousseau · <a href="mentions-legales.html">Mentions légales</a></span>
+      <span>Bordeaux · il est <span class="mono" data-clock>14:32</span> ici</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

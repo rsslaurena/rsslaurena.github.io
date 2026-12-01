@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rendre le site des Centres d’Animation utile au quotidien — Laurena Rousseau</title>
+  <meta name="description" content="Étude de cas Centres d’Animation de Bordeaux : refonte du design system, du site et de l’intranet, avec un générateur de programmes testé avec les équipes.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@400;500;600&display=swap">
+  <script>try{var p=new URLSearchParams(location.search).get("palette");if(p===null)p=localStorage.getItem("palette");if(p===null)p="pierre";if(p)document.documentElement.dataset.theme=p;var m=new URLSearchParams(location.search).get("mode");if(m===null)m=localStorage.getItem("mode");if(m==="dark")document.documentElement.dataset.mode="dark";var g=new URLSearchParams(location.search).get("bg");if(g===null)g=localStorage.getItem("bg");if(g===null)g="g";if(g)document.documentElement.dataset.bg=g;if(localStorage.getItem("motion")==="off")document.documentElement.classList.add("no-motion");addEventListener("pagereveal",function(e){if(e.viewTransition)document.documentElement.classList.add("from-nav")});}catch(e){}</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=3">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=3">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=3">
+  <link rel="stylesheet" href="assets/style.css?v=20261202f">
+  <script src="assets/app.js?v=20261202f" defer></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></g></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></g></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></g></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></g></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></g></symbol>
+</svg>
+
+<a class="skip" href="#etapes">Aller au processus</a>
+
+<a class="me" href="index.html" aria-label="Laurena Rousseau, accueil"><img src="assets/photo/avatar.webp" alt="" width="160" height="160"></a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="index.html">Laurena Rousseau</a>
+  <span class="sep" aria-hidden="true"></span>
+  <a href="index.html#projets" aria-current="page">Projets</a>
+  <a href="a-propos.html">À propos</a>
+  <a class="cta" href="#contact">Contact <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+</nav>
+<div class="prefs-bar" role="group" aria-label="Préférences d’affichage">
+<button type="button" class="motion-toggle" aria-pressed="false" aria-label="Couper les animations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6.5v11M15 6.5v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+<button type="button" class="mode-toggle" aria-label="Passer en mode sombre" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+</div>
+
+<main>
+  <header class="case-head wrap">
+    <a class="back" href="index.html#projets"><svg aria-hidden="true"><use href="#i-left"/></svg>Tous les projets</a>
+    <h1>Rendre le site des Centres d’Animation utile au quotidien</h1>
+    <p class="lede">Les Centres d’Animation de Bordeaux avaient un site et un intranet que leurs équipes n’utilisaient plus : trop de choses ne fonctionnaient pas. De décembre 2025 à avril 2026, en freelance, j’ai repris le design system, le site et l’intranet, avec un objectif simple : que chaque centre puisse s’en servir tous les jours pour se simplifier le travail.</p>
+
+    <dl class="facts">
+      <div><dt>Mon rôle</dt><dd>UX/UI designer, en freelance</dd></div>
+      <div><dt>Durée</dt><dd>Décembre 2025 – avril 2026</dd></div>
+      <div><dt>Équipe</dt><dd>En binôme avec Marie Massini</dd></div>
+      <div><dt>Client</dt><dd>Centres d’Animation de Bordeaux</dd></div>
+      <div><dt>Livrables</dt><dd>Design system, site, intranet</dd></div>
+    </dl>
+
+    <div class="case-visual">
+      <div class="art art-img">
+        <img src="assets/centres/cover.jpg" alt="La page d’accueil du site des Centres d’Animation de Bordeaux, dans une fenêtre de navigateur.">
+      </div>
+    </div>
+
+    <section class="brief" aria-label="En bref">
+      <div>
+        <h2>Le problème</h2>
+        <p>Un site et un intranet que les centres n’utilisaient plus, et quatorze structures qui ont chacune leur fonctionnement et leurs attentes.</p>
+      </div>
+      <div>
+        <h2>Ce que j’ai fait</h2>
+        <p>Le design system, le site et l’intranet, avec un générateur de programmes testé et retravaillé avec Marie, en lien étroit avec les centres.</p>
+      </div>
+      <div>
+        <h2>Le résultat</h2>
+        <div class="delta">
+          <div><span>Structures concernées</span><span class="mono">14</span></div>
+          <div><span>Écrans testés</span><span class="mono">+70</span></div>
+          <div><span>Statut</span><span class="mono">en ligne, en test</span></div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <div class="case-body wrap" id="etapes">
+    <nav class="toc" aria-label="Étapes du projet" data-toc>
+      <div class="list">
+      <span class="indicator" aria-hidden="true"></span>
+      <ol>
+        <li><a href="#comprendre"><span class="n">1</span>Comprendre</a></li>
+        <li><a href="#centres"><span class="n">2</span>Embarquer les centres</a></li>
+        <li><a href="#site"><span class="n">3</span>Le site</a></li>
+        <li><a href="#generateur"><span class="n">4</span>Le générateur de programmes</a></li>
+        <li><a href="#systeme"><span class="n">5</span>Le design system</a></li>
+        <li><a href="#resultat"><span class="n">6</span>Résultat</a></li>
+      </ol>
+      </div>
+    </nav>
+
+    <div class="steps">
+      <section class="step" id="comprendre">
+        <h2><span class="n">1</span>Comprendre</h2>
+        <p>L’association réunit quatorze structures réparties dans tout Bordeaux : onze centres d’animation de quartier, un mur d’escalade, une auberge de jeunesse et une ferme pédagogique. Elles partagent un site internet et un intranet, mais jusqu’ici, les équipes ne s’en servaient pas vraiment : trop de fonctions ne marchaient pas.</p>
+        <p>L’association m’a confié une refonte assez complète, en freelance, en binôme avec Marie Massini, avec qui je travaille souvent. Une seule chose ne pouvait pas bouger : la direction artistique, déjà appliquée à tous les supports de l’association. Tout le reste était à refaire : le design system, le site et l’intranet.</p>
+        <div class="retenu">
+          <h3><span class="hl">L’enjeu</span></h3>
+          <p>Si le site ne sert pas aux centres, il ne sert à rien. Il fallait qu’il devienne un outil du quotidien, qui leur simplifie le travail au lieu de leur en ajouter.</p>
+        </div>
+      </section>
+
+      <section class="step" id="centres">
+        <h2><span class="n">2</span>Embarquer les centres</h2>
+        <p>Le vrai défi n’était pas technique. Chaque centre a son fonctionnement, ses habitudes et ses attentes, et il fallait réunir tout cela dans un même outil, assez souple pour chacun et assez simple pour tous.</p>
+        <p>C’est Marie qui a pris contact avec les centres, pour les inclure dans le projet et les accompagner tout du long. Nous avons avancé avec eux, en face à face :</p>
+        <ol class="decisions">
+          <li><span><strong>Des entretiens</strong> avec les équipes, pour comprendre comment chaque centre travaille au quotidien.</span></li>
+          <li><span><strong>Des ateliers très réguliers</strong>, pour construire les outils avec eux, au fil des versions.</span></li>
+          <li><span><strong>Des visites dans les centres</strong>, et des questionnaires remplis sur place plutôt qu’à distance.</span></li>
+        </ol>
+        <p>Certains responsables se sont particulièrement investis et ont participé à tout le projet.</p>
+        <p>Nous avons travaillé en méthode agile : plutôt que de tout livrer d’un bloc, nous avons testé les maquettes au fil des versions, avec deux ou trois personnes par structure, et corrigé au fur et à mesure.</p>
+      </section>
+
+      <section class="step" id="site">
+        <h2><span class="n">3</span>Le site : des informations à jour, tenues par les centres</h2>
+        <p>Sur le site, chaque centre peut désormais mettre à jour lui-même ses informations.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/centres/mockup-site.jpg" alt="La page du centre de Bacalan, sur ordinateur et sur mobile : présentation du centre, horaires d’accueil du secrétariat, coordonnées et bouton pour prendre rendez-vous." loading="lazy">
+          <figcaption>La page d’un centre, sur ordinateur et sur mobile.</figcaption>
+        </figure>
+      </section>
+
+      <section class="step" id="generateur">
+        <h2><span class="n">4</span>Le générateur de programmes</h2>
+        <p>Jusqu’ici, les programmes de chaque centre étaient mis en page à la main par des graphistes, sur Photoshop et InDesign. Dans l’intranet, j’ai conçu un générateur de programmes pour remplacer ce travail manuel : c’est la partie qui change le plus le quotidien des centres.</p>
+        <p>C’est la partie que nous avons le plus testée et retravaillée avec Marie, version après version.</p>
+        <figure data-reveal>
+          <img class="shot" src="assets/centres/mockup-programmes.jpg" alt="La page Programmes du centre de Bacalan, sur ordinateur et sur mobile : une navigation par tranche d’âge et la liste des programmes à consulter ou télécharger." loading="lazy">
+          <figcaption>Côté site, les programmes de chaque centre, classés par âge, à consulter ou télécharger.</figcaption>
+        </figure>
+        <div class="todo-visual">Visuels à venir : les étapes du générateur dans l’intranet, puis un programme généré.</div>
+      </section>
+
+      <section class="step" id="systeme">
+        <h2><span class="n">5</span>Le design system</h2>
+        <p>Comme la direction artistique ne pouvait pas changer, j’ai traduit l’identité existante en composants réutilisables, communs au site et à l’intranet.</p>
+        <div class="todo-visual">Visuel à venir : quelques composants du design system.</div>
+      </section>
+
+      <section class="step" id="resultat">
+        <h2><span class="n">6</span>Résultat</h2>
+        <p>J’ai conçu plus de 70 écrans, déclinés en versions mobile, tablette et ordinateur, et testés avec les équipes pendant la conception. Le site est maintenant en ligne et entre dans une nouvelle phase de test, en conditions réelles : les retours des centres sont en cours de collecte.</p>
+        <div class="todo-visual">À compléter : les retours des centres, et ce que tu retiens de ce projet.</div>
+      </section>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <a class="next" id="projet-suivant" href="projet-club-des-createurs.html">
+      <div class="art art-img" aria-hidden="true">
+        <img src="assets/club-createurs/cover.jpg" alt="">
+      </div>
+      <div>
+        <h2>Donner une identité à une communauté de créateurs de contenu</h2>
+        <span class="read">Projet suivant <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <div class="cc-text">
+    <h2>Un projet, une question&nbsp;?</h2>
+        <p>Disponible en CDI, CDD ou freelance, basée à Bordeaux (télétravail possible).</p>
+      </div>
+    <div class="contact-row">
+      <span class="email">
+        <a href="mailto:rousseau.laurena@gmail.com">rousseau.laurena@gmail.com</a>
+        <button class="copy" type="button" data-copy="rousseau.laurena@gmail.com">
+          <span class="when-idle"><svg aria-hidden="true"><use href="#i-copy"/></svg>Copier</span>
+          <span class="when-done"><svg aria-hidden="true"><use href="#i-check"/></svg>Copié</span>
+        </button>
+        <span class="visually-hidden" data-copy-status aria-live="polite"></span>
+      </span>
+      <a class="pill-link" href="https://www.linkedin.com/in/laurena-rousseau/" target="_blank" rel="noopener">LinkedIn <svg aria-hidden="true"><use href="#i-out"/></svg></a>
+      <a class="pill-link" href="assets/cv-laurena-rousseau.pdf" download>CV (PDF) <svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+    </div>
+    </div>
+    <div class="colophon">
+      <span>© 2026 Laurena Rousseau · <a href="mentions-legales.html">Mentions légales</a></span>
+      <span>Bordeaux · il est <span class="mono" data-clock>14:32</span> ici</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
