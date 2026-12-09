@@ -675,3 +675,13 @@
   paint();
   new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 })();
+
+/* ---------- Frises qui défilent sur le côté : le fondu à droite disparaît une fois arrivé au bout ---------- */
+(() => {
+  document.querySelectorAll(".week").forEach((w) => {
+    const sync = () => w.classList.toggle("at-end", w.scrollLeft + w.clientWidth >= w.scrollWidth - 2);
+    w.addEventListener("scroll", sync, { passive: true });
+    addEventListener("resize", sync);
+    sync();
+  });
+})();

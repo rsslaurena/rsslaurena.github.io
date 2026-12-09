@@ -3187,3 +3187,17 @@ html.js:not(.from-nav) .about-hero .statement-sub .hl-draw::before { animation-d
 .nav { top: calc(14px + env(safe-area-inset-top, 0px)); }
 .me { top: calc(16px + env(safe-area-inset-top, 0px)); left: calc(var(--edge) + env(safe-area-inset-left, 0px)); }
 @media (max-width: 760px) { .me { top: calc(14px + env(safe-area-inset-top, 0px)); left: calc(12px + env(safe-area-inset-left, 0px)); } }
+
+/* 2 · Barre en bas à droite : la flèche inutile (déjà en haut / déjà en bas) disparaît au lieu d'être grisée */
+.prefs-bar .jump:disabled { visibility: hidden; width: 0; padding: 0; margin: 0; overflow: hidden; }
+.prefs-bar .jump { transition: background-color 0.2s var(--ease), width 0.25s var(--ease); }
+
+/* 4 · Étiquettes de l'accueil : du texte, pas des filtres (plus d'étiquette « sélectionnée ») */
+.hero-tags li, .hero-tags li.on { background: transparent; border-color: var(--line-2); }
+
+/* 10 · Frise du Club Hi-Fi sur mobile : on montre qu'elle se fait glisser */
+.swipe-hint { display: none; }
+@media (max-width: 760px) {
+  .swipe-hint { display: block; margin: 0 0 8px; font-size: 13px; color: var(--ink-2); text-align: right; }
+  .week:not(.at-end) { -webkit-mask: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
+}
