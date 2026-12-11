@@ -3210,3 +3210,19 @@ figure.framed.screens .grid2 img { border-radius: 8px; }
 .ba-label b { font-weight: 600; color: var(--ink); }
 .phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); max-width: 620px; margin-inline: auto; }
 figure.framed .phones img { border-radius: 18px; box-shadow: 0 0 0 1px rgba(21, 20, 19, 0.08), 0 18px 36px -22px rgba(21, 20, 19, 0.45); }
+
+/* Première visite : la page attend ses polices (6 s max) pour ne jamais
+   s'afficher avec une police de remplacement. Petit écran « lr » si ça traîne. */
+html.fonts-wait body { visibility: hidden; }
+html.fonts-wait *, html.fonts-wait *::before, html.fonts-wait *::after { animation-play-state: paused !important; }
+html.fonts-wait::after, html[data-bg].fonts-wait::after {
+  content: "";
+  position: fixed; inset: 0; margin: auto; z-index: 10;
+  -webkit-mask: none; mask: none; mix-blend-mode: normal; background-size: cover;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: url("favicon/apple-touch-icon.png?v=3") center / cover;
+  opacity: 0;
+  animation: fonts-loader 1.1s var(--ease) 0.35s infinite alternate;
+}
+@keyframes fonts-loader { from { opacity: 0.35; scale: 0.94; } to { opacity: 1; scale: 1; } }
+html.no-motion.fonts-wait::after, html.no-motion[data-bg].fonts-wait::after { animation: none; opacity: 1; }
