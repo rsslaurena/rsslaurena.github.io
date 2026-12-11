@@ -21,8 +21,8 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png?v=3">
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon/favicon-16.png?v=3">
   <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png?v=3">
-  <link rel="stylesheet" href="assets/style.css?v=20261209a">
-  <script src="assets/app.js?v=20261209a" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=20261211a">
+  <script src="assets/app.js?v=20261211a" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -132,8 +132,8 @@
       <section class="step" id="site">
         <h2><span class="n">3</span>Le site : des informations à jour, tenues par les centres</h2>
         <p>Avant, tout passait par le back-office WordPress d’origine, le même écran pour un article, une activité ou un horaire d’ouverture.</p>
-        <figure data-reveal>
-          <img class="shot" src="assets/centres/ecrans/avant-site-wordpress.jpg" alt="L’ancien back-office WordPress des Centres d’Animation : une liste d’articles avec des colonnes auteur, catégories et date." loading="lazy">
+        <figure class="framed screens" data-reveal>
+          <img src="assets/centres/ecrans/avant-wordpress.jpg" alt="L’ancien back-office WordPress des Centres d’Animation : une liste d’articles avec des colonnes auteur, catégories et date." loading="lazy">
           <figcaption>Avant : le back-office WordPress d’origine.</figcaption>
         </figure>
         <p>Sur le site, chaque centre peut désormais mettre à jour lui-même ses informations.</p>
@@ -141,18 +141,24 @@
           <img class="shot" src="assets/centres/mockup-site.jpg" alt="La page du centre de Bacalan, sur ordinateur et sur mobile : présentation du centre, horaires d’accueil du secrétariat, coordonnées et bouton pour prendre rendez-vous." loading="lazy">
           <figcaption>La page d’un centre, sur ordinateur et sur mobile.</figcaption>
         </figure>
-        <p>Dans le back-office, chaque centre a sa propre page : description, coordonnées, photo, tags d’activités et horaires. Les horaires se règlent en trois temps : la semaine type, les samedis d’ouverture et les fermetures exceptionnelles.</p>
-        <figure data-reveal>
-          <div class="grid2">
-            <img src="assets/centres/ecrans/bo-page-centre.jpg" alt="Back-office, page du centre de Bacalan : photo, informations de contact, horaires par défaut, horaires exceptionnels et texte de présentation." loading="lazy">
-            <img src="assets/centres/ecrans/bo-horaires.jpg" alt="Back-office, écran Gérer les horaires du centre : horaires d’accueil jour par jour, ouvertures des samedis et horaires exceptionnels." loading="lazy">
+        <figure class="framed screens" data-reveal>
+          <div class="phones">
+            <img src="assets/centres/ecrans/mobile-accueil.jpg" alt="Accueil du site sur mobile : le logo des Centres d’Animation, le menu et le bouton pour télécharger le formulaire d’adhésion." loading="lazy">
+            <img src="assets/centres/ecrans/mobile-centre.jpg" alt="Page d’un centre sur mobile, avec sa photo et ses informations." loading="lazy">
+            <img src="assets/centres/ecrans/mobile-programmes.jpg" alt="Page Programmes d’un centre sur mobile, classée par tranche d’âge." loading="lazy">
           </div>
+          <figcaption>Sur mobile : l’accueil, la page d’un centre et ses programmes.</figcaption>
+        </figure>
+        <p>Dans le back-office, chaque centre a sa propre page : description, coordonnées, photo, tags d’activités et horaires. Les horaires se règlent en trois temps : la semaine type, les samedis d’ouverture et les fermetures exceptionnelles.</p>
+        <figure class="framed screens" data-reveal>
+          <img src="assets/centres/ecrans/bo-page-centre.jpg" alt="Back-office, page du centre de Bacalan : photo, informations de contact, horaires par défaut et horaires exceptionnels." loading="lazy">
+          <img class="second" src="assets/centres/ecrans/bo-horaires.jpg" alt="Back-office, écran Gérer les horaires du centre : horaires d’accueil jour par jour, ouvertures des samedis et horaires exceptionnels." loading="lazy">
           <figcaption>Dans le back-office : la page du centre, puis la gestion de ses horaires.</figcaption>
         </figure>
         <p>L’intranet regroupe aussi ce qui sert aux équipes au quotidien, comme l’espace emploi, avec la carte des structures, et une foire aux questions.</p>
-        <figure data-reveal>
+        <figure class="framed screens" data-reveal>
           <div class="grid2">
-            <img src="assets/centres/ecrans/intra-emploi.jpg" alt="Intranet, page Espace emploi : une carte de Bordeaux avec les structures, la liste des offres et un formulaire de candidature." loading="lazy">
+            <img src="assets/centres/ecrans/intra-emploi.jpg" alt="Intranet, page Espace emploi : une carte de Bordeaux avec les structures et la liste des offres." loading="lazy">
             <img src="assets/centres/ecrans/intra-faq.jpg" alt="Intranet, page Questions fréquemment posées : une recherche, des filtres par thème et une liste de questions dépliables." loading="lazy">
           </div>
           <figcaption>Dans l’intranet : l’espace emploi et la foire aux questions.</figcaption>
@@ -162,12 +168,12 @@
       <section class="step" id="generateur">
         <h2><span class="n">4</span>Le générateur de programmes</h2>
         <p>Jusqu’ici, les programmes de chaque centre étaient mis en page à la main par des graphistes, sur Photoshop et InDesign. Dans l’intranet, j’ai conçu un générateur de programmes pour remplacer ce travail manuel : c’est la partie qui change le plus le quotidien des centres.</p>
-        <figure data-reveal>
+        <figure class="framed screens" data-reveal>
           <div class="grid2">
-            <img src="assets/centres/ecrans/avant-programme-1.jpg" alt="Ancien programme imprimé, première page : infos pratiques, horaires d’accueil, contacts et titre Programme des mercredis, janvier / février 2026, site Cazemajor." loading="lazy">
-            <img src="assets/centres/ecrans/avant-programme-2.jpg" alt="Ancien programme imprimé, page intérieure : les thématiques des mercredis, avec une grande illustration." loading="lazy">
+            <div><p class="ba-label"><b>Avant</b> · mis en page à la main</p><img src="assets/centres/ecrans/avant-programme.jpg" alt="Ancien programme imprimé : infos pratiques, horaires d’accueil, contacts et titre Programme des mercredis, janvier / février 2026, site Cazemajor." loading="lazy"></div>
+            <div><p class="ba-label"><b>Après</b> · produit par le générateur</p><img src="assets/centres/ecrans/apres-programme.jpg" alt="Programme produit par le générateur : infos pratiques, infos du centre et QR code à gauche, couverture Programme des vacances avec une photo à droite." loading="lazy"></div>
           </div>
-          <figcaption>Avant : un programme des mercredis mis en page à la main, pour le site Cazemajor.</figcaption>
+          <figcaption>Le même type de programme, avant et après le générateur : la mise en page est conservée, sans logiciel de PAO.</figcaption>
         </figure>
         <p>Le générateur reprend ce travail en trois étapes, sans jamais sortir de la charte :</p>
         <ol class="decisions">
@@ -175,28 +181,18 @@
           <li><span><strong>Le gabarit</strong> : un modèle de base, un favori ou un document vierge. La mise en page et l’identité sont déjà en place.</span></li>
           <li><span><strong>Les blocs</strong> : thématique, jour, image ou infos importantes. Chaque bloc sépare les contenus obligatoires des contenus optionnels (horaires, lieu, prix, places, âges, logo partenaire, pictos, tableau du quotient familial) : le centre n’ajoute que ce dont il a besoin.</span></li>
         </ol>
-        <figure data-reveal>
+        <figure class="framed screens" data-reveal>
           <div class="grid2">
-            <img src="assets/centres/ecrans/gen-1-informations.jpg" alt="Étape 1 du générateur, Informations générales : tranche d’âge, horaires du matin, du midi et du soir, période, type de programme, site et image de couverture." loading="lazy">
+            <img src="assets/centres/ecrans/gen-1-informations.jpg" alt="Étape 1 du générateur, Informations générales : tranche d’âge, horaires du matin, du midi et du soir, période et type de programme." loading="lazy">
             <img src="assets/centres/ecrans/gen-2-gabarit.jpg" alt="Étape 2 du générateur, Choisissez votre gabarit : un document vierge, les modèles favoris et les modèles de base." loading="lazy">
           </div>
-          <figcaption>Étape 1, les informations générales. Étape 2, le choix du gabarit.</figcaption>
-        </figure>
-        <figure data-reveal>
-          <img class="shot" src="assets/centres/ecrans/gen-3-bloc-thematique.jpg" alt="Étape 3 du générateur : à gauche, le panneau Bloc thématique avec les contenus obligatoires et optionnels ; à droite, l’aperçu du programme en cours de composition." loading="lazy">
-          <figcaption>Étape 3 : le programme se compose bloc par bloc, avec l’aperçu à côté.</figcaption>
+          <img class="second" src="assets/centres/ecrans/gen-3-blocs.jpg" alt="Étape 3 du générateur : à gauche, le panneau Bloc thématique avec les contenus obligatoires et optionnels ; à droite, l’aperçu du programme en cours de composition." loading="lazy">
+          <figcaption>Étape 1, les informations générales. Étape 2, le gabarit. Étape 3, le programme se compose bloc par bloc, avec l’aperçu à côté.</figcaption>
         </figure>
         <p>Avant de valider, on prévisualise le programme tel qu’il sera publié. Il rejoint ensuite la liste des programmes, où il attend d’être validé avant sa mise en ligne. Pour la prise en main, l’outil a son tutoriel intégré, et un bouton « Signaler un problème » reste toujours visible.</p>
-        <figure data-reveal>
-          <img class="shot" src="assets/centres/ecrans/gen-apercu.jpg" alt="Aperçu d’un programme généré, sur deux pages : infos pratiques, infos du centre et QR code à gauche, couverture Programme des vacances avec une photo à droite." loading="lazy">
-          <figcaption>Un programme généré, prêt à être validé : on retrouve la mise en page des programmes faits à la main.</figcaption>
-        </figure>
-        <figure data-reveal>
-          <div class="grid2">
-            <img src="assets/centres/ecrans/gen-validation.jpg" alt="Back-office, liste des programmes avec les onglets En attente de validation, En ligne, Tous les programmes et Brouillons, et un bouton Valider le programme." loading="lazy">
-            <img src="assets/centres/ecrans/gen-3-bloc-jour.jpg" alt="Étape 3 du générateur avec un bloc Jour : les activités du lundi au jeudi, matin et après-midi, et une photo." loading="lazy">
-          </div>
-          <figcaption>La liste des programmes à valider, et un autre type de bloc, le bloc Jour.</figcaption>
+        <figure class="framed screens" data-reveal>
+          <img src="assets/centres/ecrans/gen-validation.jpg" alt="Back-office, liste des programmes avec les onglets En attente de validation, En ligne, Tous les programmes et Brouillons, et un bouton Valider le programme." loading="lazy">
+          <figcaption>La liste des programmes : en attente de validation, en ligne, brouillons.</figcaption>
         </figure>
         <p>C’est la partie que nous avons le plus testée et retravaillée avec Marie, version après version.</p>
         <figure data-reveal>
@@ -208,14 +204,14 @@
       <section class="step" id="systeme">
         <h2><span class="n">5</span>Le design system</h2>
         <p>Comme la direction artistique ne pouvait pas changer, j’ai traduit l’identité existante en composants réutilisables, communs au site et à l’intranet. Les grands titres sont en Comfortaa, tout le reste en Aller. Chaque centre et chaque secteur (enfance, jeunesse, adultes et familles, vie de quartier) a sa couleur, qu’on retrouve sur ses tags.</p>
-        <figure class="framed" data-reveal>
+        <figure class="framed screens" data-reveal>
           <div class="grid2">
-            <img src="assets/centres/ecrans/ds-boutons.jpg" alt="Planche Boutons du design system : boutons principaux, secondaires et tertiaires, avec et sans icône, au repos et au survol." loading="lazy">
+            <img src="assets/centres/ecrans/ds-typo.jpg" alt="Planche Typographies du design system : titres en Comfortaa et Aller, paragraphes et tailles." loading="lazy">
             <img src="assets/centres/ecrans/ds-tags.jpg" alt="Planche Tags du design system : un tag par secteur et par centre, chacun avec sa couleur, au repos et au survol." loading="lazy">
-            <img src="assets/centres/ecrans/ds-champs.jpg" alt="Planche Inputs du design system : un champ de saisie dans ses états par défaut, rempli, survol et focus." loading="lazy">
+            <img src="assets/centres/ecrans/ds-boutons.jpg" alt="Planche Boutons du design system : boutons principaux, secondaires et tertiaires, avec et sans icône, au repos et au survol." loading="lazy">
             <img src="assets/centres/ecrans/ds-icones.jpg" alt="Planche Iconographie du design system : icônes générales, pictogrammes des activités et des thématiques, icônes de l’espace documents." loading="lazy">
           </div>
-          <figcaption>Quelques planches du design system : boutons, tags par centre et par secteur, champs de saisie, icônes.</figcaption>
+          <figcaption>Quelques planches du design system : typographies, tags par centre et par secteur, boutons, icônes.</figcaption>
         </figure>
       </section>
 

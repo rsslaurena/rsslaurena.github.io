@@ -3201,3 +3201,12 @@ html.js:not(.from-nav) .about-hero .statement-sub .hl-draw::before { animation-d
   .swipe-hint { display: block; margin: 0 0 8px; font-size: 13px; color: var(--ink-2); text-align: right; }
   .week:not(.at-end) { -webkit-mask: linear-gradient(to right, #000 calc(100% - 44px), transparent); mask: linear-gradient(to right, #000 calc(100% - 44px), transparent); }
 }
+
+/* Écrans d'interface présentés dans un cadre (étude Centres d'Animation) */
+figure.framed.screens img { border-radius: 8px; box-shadow: 0 0 0 1px rgba(21, 20, 19, 0.06), 0 18px 36px -22px rgba(21, 20, 19, 0.45); }
+figure.framed.screens .grid2 { gap: clamp(10px, 1.6vw, 18px); }
+figure.framed.screens .grid2 img { border-radius: 8px; }
+.ba-label { margin: 0 0 8px; font-size: 13px; color: var(--ink-2); }
+.ba-label b { font-weight: 600; color: var(--ink); }
+.phones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); max-width: 620px; margin-inline: auto; }
+figure.framed .phones img { border-radius: 18px; box-shadow: 0 0 0 1px rgba(21, 20, 19, 0.08), 0 18px 36px -22px rgba(21, 20, 19, 0.45); }
